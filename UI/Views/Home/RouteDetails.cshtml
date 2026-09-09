@@ -1,0 +1,223 @@
+﻿@using Domain.DTO.UIDtos
+@using System.Linq
+@model List<TripsDto>
+@{
+    // We get the Route DTO from the ViewBag
+    var route = ViewBag.Route as RouteDto;
+    var routeName = route?.Name ?? "Route Details";
+    var routeImage = string.IsNullOrEmpty(route?.ImageBase64) ? "http://googleusercontent.com/images.google.com/0" : route.ImageBase64;
+
+    ViewData["Title"] = routeName;
+
+    // Logic: Filter for upcoming trips and order by date
+    var upcomingTrips = Model?
+        .Where(t => t.Date.Date >= DateTime.Now.Date)
+        .OrderBy(t => t.Date)
+        .ToList() ?? new List<TripsDto>();
+}
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<style>
+    /* Price badge style from your updated preference */
+    .tour-price {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        z-index: 2;
+        padding: 6px 10px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+        backdrop-filter: blur(2px);
+    }
+
+    @@media (prefers-color-scheme: dark) {
+        .tour-price
+
+    {
+        background: rgba(255,255,255,0.06);
+        color: #fff;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+    }
+
+    }
+
+    @@media (prefers-color-scheme: light) {
+        .tour-price
+
+    {
+        background: rgba(0,0,0,0.06);
+        color: #000;
+    }
+
+    }
+</style>
+
+<main class="main">
+
+    <div class="page-title dark-background" data-aos="fade" style="background-image: url(@routeImage);">
+        <div class="container position-relative">
+            <h1>@routeName</h1>
+            <nav class="breadcrumbs">
+                <ol>
+                    <li><a asp-action="Index">Home</a></li>
+                    <li><a asp-action="Routes">Routes</a></li>
+                    <li class="current">@routeName</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <section id="featured-tours" class="featured-tours section">
+
+        <div class="container section-title" data-aos="fade-up">
+            <h2>Available Trips for this Route</h2>
+            <div><span>Check Our</span> <span class="description-title">Available Trips</span></div>
+        </div>
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+            <div class="row gy-4">
+
+                @if (!upcomingTrips.Any())
+                {
+                    <div class="col-12 text-center">
+                        <p>There are no upcoming trips available for this route at the moment. Please check back later.</p>
+                    </div>
+                }
+                else
+                {
+                    @foreach (var item in upcomingTrips)
+                    {
+                        <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                            <div class="tour-card">
+                                <div class="tour-image" style="position:relative;">
+                                    <img src="@item.AgencyImageBase64" alt="@item.RouteName" class="img-fluid" loading="lazy">
+                                    <div class="tour-price">
+                                        <span>@item.Price.ToString("C")</span>
+                                    </div>
+                                </div>
+                                <div class="tour-content">
+                                    <h4>@item.AgencyName</h4>
+                                    <div class="tour-meta">
+                                        <span class="group-size"><i class="bi bi-people"></i> Max @item.NoOfSeats Seats</span>
+                                        <span class="duration ms-2"><i class="bi bi-calendar-event"></i> @item.Date.ToShortDateString()</span>
+                                    </div>
+                                    <p>@item.Details</p>
+                                    <div class="tour-highlights">
+                                        <span><i class="bi bi-tag"></i> @item.Price.ToString("C") per person</span>
+                                    </div>
+
+                                    <div class="tour-action">
+                                        @{
+                                            var userId = ViewBag.UserId as string;
+                                            bool isUserBooked = item.Reservations?.Any(r => r.UserId == userId) ?? false;
+                                            int reservedCount = item.Reservations?.Count ?? 0;
+                                            int availableSeats = Math.Max(item.NoOfSeats - reservedCount, 0);
+                                        }
+
+                                        @if (User.Identity.IsAuthenticated)
+                                        {
+                                            if (isUserBooked)
+                                            {
+                                                @* RESTORED ORIGINAL STYLE *@
+                                                <button class="btn-book cbook-btn" data-id="@item.Id" style="background-color: #dc3545; border-color: #dc3545;">Cancel</button>
+                                                <span class="ms-2 fw-bold text-success">Booked</span>
+                                            }
+                                            else if (availableSeats > 0)
+                                            {
+                                                @* RESTORED ORIGINAL STYLE *@
+                                                <a asp-controller="Home" asp-action="Booking" asp-route-id="@item.Id" class="btn-book">Book Now</a>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-danger fw-bold">Fully Booked</span>
+                                            }
+
+                                            <div class="tour-rating">
+                                                <span>@availableSeats Seats Available</span>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            @* RESTORED ORIGINAL STYLE *@
+                                            <a href="/Account/Login" class="btn-book">Login to Book</a>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<form id="antiForgeryForm" style="display:none;">
+    @Html.AntiForgeryToken()
+</form>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#featured-tours').on('click', '.cbook-btn', function () {
+                var id = $(this).data('id');
+
+                Swal.fire({
+                    title: 'Cancel Reservation?',
+                    text: "Are you sure you want to cancel your booking for this trip?",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#dc3545',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Yes, cancel it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        Swal.fire({
+                            title: 'Canceling...',
+                            allowOutsideClick: false,
+                            didOpen: () => { Swal.showLoading(); }
+                        });
+
+                        $.ajax({
+                            url: '@Url.Action("CancelReserveTrip", "Home")',
+                            type: 'POST',
+                            data: { id: id },
+                            beforeSend: function (xhr) {
+                                var token = $('#antiForgeryForm input[name="__RequestVerificationToken"]').val();
+                                if (token) xhr.setRequestHeader('RequestVerificationToken', token);
+                            },
+                            success: function (response) {
+                                if (response.status) {
+                                    Swal.fire({
+                                        icon: 'success',
+                                        title: 'Success',
+                                        text: 'Booking canceled successfully!'
+                                    }).then(() => {
+                                        location.reload();
+                                    });
+                                } else {
+                                    Swal.fire({
+                                        icon: 'error',
+                                        title: 'Error',
+                                        text: response.message || 'An error occurred.'
+                                    });
+                                }
+                            },
+                            error: function () {
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Server Error',
+                                    text: 'Server error while canceling the booking.'
+                                });
+                            }
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+}

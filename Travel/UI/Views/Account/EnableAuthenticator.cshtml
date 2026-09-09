@@ -1,0 +1,53 @@
+﻿@model UI.Models.EnableAuthenticatorViewModel
+@{
+    ViewData["Title"] = "Configure 2FA";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-title dark-background" data-aos="fade" style="background-image: url(~/assets2/img/travel/showcase-8.webp);">
+    <div class="container position-relative">
+        <h1>Configure Authenticator</h1>
+        <p>Secure your account with Google Authenticator.</p>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container" data-aos="fade-up">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body p-4">
+                        <h4 class="mb-3">1. Scan QR Code</h4>
+                        <p>Open your Google Authenticator app and scan the code below:</p>
+
+                        <div class="text-center mb-4">
+                            <img src="@ViewBag.QrCodeImage" alt="QR Code" style="width: 200px; height: 200px;" />
+                        </div>
+
+                        <div class="alert alert-info">
+                            <small>Cannot scan? Manual entry key: <strong>@ViewBag.SharedKey</strong></small>
+                        </div>
+
+                        <hr />
+
+                        <h4 class="mb-3">2. Verify Code</h4>
+                        <p>Enter the 6-digit code from your app to confirm setup.</p>
+
+                        <form asp-action="EnableAuthenticator" method="post">
+                            <div class="mb-3">
+                                <label asp-for="Code" class="form-label">Verification Code</label>
+                                <input asp-for="Code" class="form-control" autocomplete="off" placeholder="e.g. 123456" />
+                                <span asp-validation-for="Code" class="text-danger"></span>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100" style="background-color:black; border-color:black;">Verify & Enable</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

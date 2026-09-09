@@ -1,0 +1,78 @@
+﻿@using Domain.DTO.UIDtos
+@model List<FAQDto>
+@{
+    ViewData["Title"] = "FAQ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // متغير لتتبع العنصر الأول
+    var isFirstItem = true;
+}
+
+<div class="page-title dark-background" data-aos="fade" style="background-image: url(~/assets2/img/travel/showcase-8.webp);">
+    <div class="container position-relative">
+        <h1>Frequently Asked Questions</h1>
+        <p>Have questions about booking, payments, or our agencies? Find your answers here.</p>
+        <nav class="breadcrumbs">
+            <ol>
+                <li><a asp-action="Index" asp-controller="Home">Home</a></li>
+                <li class="current">FAQ</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+<section id="faq" class="faq section">
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row align-items-start gy-4">
+
+            <div class="col-lg-5" data-aos="fade-up" data-aos-delay="200">
+                <div class="faq-sidebar">
+                    <div class="faq-image">
+                        <img src="~/assets2/img/illustration/illustration-5.webp" alt="FAQ Image" class="img-fluid" loading="lazy">
+                    </div>
+                    <div class="contact-box">
+                        <h3><i class="bi bi-headset"></i> Need Assistance?</h3>
+                        <p>Can't find the answer you're looking for? Our support team is here to help with any booking or agency questions.</p>
+                        <a asp-action="ContactUs" asp-controller="Home" class="btn-contact">Connect with Support</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+
+                <div class="accordion" id="accordionGeneral">
+
+                    @foreach (var item in Model)
+                    {
+                        var uniqueId = $"faq-{item.Id}";
+                        var isExpanded = isFirstItem ? "true" : "false";
+                        var showClass = isFirstItem ? "show" : "";
+
+                        <div class="accordion-item" data-aos="fade-up" data-aos-delay="150">
+                            <h2 class="accordion-header" id="faqheading-@uniqueId">
+                                <button class="accordion-button @(isFirstItem ? "" : "collapsed")" type="button" data-bs-toggle="collapse"
+                                        data-bs-target="#faqcollapse-@uniqueId" aria-expanded="@isExpanded"
+                                        aria-controls="faqcollapse-@uniqueId">
+                                    @item.Question
+                                </button>
+                            </h2>
+                            <div id="faqcollapse-@uniqueId" class="accordion-collapse collapse @showClass"
+                                 aria-labelledby="faqheading-@uniqueId" data-bs-parent="#accordionGeneral">
+                                <div class="accordion-body">
+                                    @item.Answer
+                                </div>
+                            </div>
+                        </div>
+
+                        isFirstItem = false; // Set to false after the first loop
+                    }
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>```

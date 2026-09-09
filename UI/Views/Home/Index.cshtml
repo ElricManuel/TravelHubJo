@@ -1,0 +1,315 @@
+﻿@using Domain.DTO.UIDtos
+@model List<TripsDto>
+@{
+    ViewData["Title"] = "Available Trips";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<section id="travel-hero" class="travel-hero section dark-background">
+    <div class="hero-background">
+        <video autoplay="" muted="" loop="">
+            <source src="~/assets2/img/Jordan_Tourism.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+    </div>
+    <div class="container position-relative">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <div class="hero-text" data-aos="fade-up" data-aos-delay="100">
+                    <h1 class="hero-title">Discover Your Perfect Journey</h1>
+                    <p class="hero-subtitle">Find and book your next trip with ease. We partner with the best local agencies in Jordan to get you to your destination.</p>
+                    <div class="hero-buttons">
+                        <a href="#featured-tours" class="btn btn-primary me-3">Start Exploring</a>
+                        <a href="#featured-destinations" class="btn btn-outline-light">Browse Tours</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="booking-form-wrapper" data-aos="fade-left" data-aos-delay="200">
+                    <div class="booking-form">
+                        <h3 class="form-title">Plan Your Adventure</h3>
+                        <form asp-controller="Home" asp-action="Index" method="get">
+                            <div class="form-group mb-3">
+                                <label for="destination">Destination</label>
+                                <select name="destination" id="destination" class="form-select">
+                                    <option value="">All Destinations</option>
+                                    @if (ViewBag.Destinations != null)
+                                    {
+                                        foreach (var routeName in (List<string>)ViewBag.Destinations)
+                                        {
+                                            <option value="@routeName" selected="@(Context.Request.Query["destination"] == routeName ? "selected" : null)">
+                                                @routeName
+                                            </option>
+                                        }
+                                    }
+                                </select>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="form-group mb-3">
+                                        <label for="departureDate">Departure Date</label>
+                                        <input type="date" name="departureDate" id="departureDate"
+                                               value="@Context.Request.Query["departureDate"]" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100">Find Your Perfect Trip</button>
+
+                            @if (Context.Request.Query.Count > 0)
+                            {
+                                <div class="text-center mt-2">
+                                    <a asp-action="Index" class="text-white small" style="text-decoration: underline;">Clear Search</a>
+                                </div>
+                            }
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="why-us" class="why-us section">
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row align-items-center mb-5">
+            <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
+                <div class="content">
+                    <h3>Explore Jordan with Confidence</h3>
+                    <p>Travel-Hub Jordan brings together the best local agencies to provide you with a seamless booking experience. Whether you are visiting Petra, Wadi Rum, or the Dead Sea, we've got you covered.</p>
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <span class="purecounter">1200</span>
+                            <div class="stat-label">Happy Travelers</div>
+                        </div>
+                        <div class="stat-item">
+                            <span class="purecounter">15</span>
+                            <div class="stat-label">Local Agencies</div>
+                        </div>
+                        <div class="stat-item">
+                            <span class="purecounter">10</span>
+                            <div class="stat-label">Years Experience</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+                <div class="about-image">
+                    <img src="~/assets2/img/travel/showcase-8.webp" alt="Travel Jordan" class="img-fluid rounded-4">
+                    <div class="experience-badge">
+                        <div class="experience-number">10+</div>
+                        <div class="experience-text">Years of Excellence</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @* --- ADDED SECTION HERE --- *@
+        <div class="why-choose-section" data-aos="fade-up" data-aos-delay="400">
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="bi bi-people-fill"></i></div>
+                        <h4>Local Experts</h4>
+                        <p>Managed by Jordanian travel specialists who know every corner of the country.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="bi bi-shield-check"></i></div>
+                        <h4>Safe &amp; Secure</h4>
+                        <p>Your bookings and data are protected with industry-standard security.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="bi bi-cash"></i></div>
+                        <h4>Best Prices</h4>
+                        <p>We compare agencies to ensure you get the most competitive rates available.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* Destination Section *@
+<section id="featured-destinations" class="featured-destinations section">
+    <div class="container section-title" data-aos="fade-up">
+        <h2>Featured Destinations</h2>
+        <div><span>Check Our</span> <span class="description-title">Top Locations</span></div>
+    </div>
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row">
+            <div class="col-lg-6" data-aos="zoom-in" data-aos-delay="200">
+                <div class="featured-destination">
+                    <div class="destination-overlay">
+                        <img src="~/assets2/img/Petra.webp" alt="Petra" class="img-fluid">
+                        <div class="destination-info">
+                            <span class="destination-tag">World Wonder</span>
+                            <h3>The Rose City, Petra</h3>
+                            <p class="location"><i class="bi bi-geo-alt-fill"></i> Ma'an, Jordan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="row g-3">
+                    <div class="col-12" data-aos="fade-left" data-aos-delay="300">
+                        <div class="compact-destination">
+                            <div class="destination-image"><img src="~/assets2/img/WadiRum.jpeg" alt="Wadi Rum" class="img-fluid"></div>
+                            <div class="destination-details">
+                                <h4>Wadi Rum Desert</h4>
+                                <p class="location"><i class="bi bi-geo-alt"></i> Ma'an, Jordan</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12" data-aos="fade-left" data-aos-delay="400">
+                        <div class="compact-destination">
+                            <div class="destination-image"><img src="~/assets2/img/Aqaba.jpg" alt="Aqaba" class="img-fluid"></div>
+                            <div class="destination-details">
+                                <h4>Aqaba</h4>
+                                <p class="location"><i class="bi bi-geo-alt"></i> Aqaba, Jordan</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12" data-aos="fade-left" data-aos-delay="500">
+                        <div class="compact-destination">
+                            <div class="destination-image"><img src="~/assets2/img/deadSea.webp" alt="Dead Sea" class="img-fluid"></div>
+                            <div class="destination-details">
+                                <h4>The Dead Sea</h4>
+                                <p class="location"><i class="bi bi-geo-alt"></i> Jordan Valley, Jordan</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@* Available Trips Section *@
+<section id="featured-tours" class="featured-tours section">
+    <div class="container section-title" data-aos="fade-up">
+        <h2>Available Trips</h2>
+        <div><span>Results for</span> <span class="description-title">Your Selection</span></div>
+    </div>
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <i class="bi bi-search" style="font-size: 3rem; color: #ccc;"></i>
+                <h4 class="mt-3">No trips found matching your criteria.</h4>
+                <a asp-action="Index" class="btn btn-primary mt-2">View All Trips</a>
+            </div>
+        }
+        else
+        {
+            <div class="row gy-4">
+                @foreach (var item in Model)
+                {
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                        <div class="tour-card h-100">
+                            <div class="tour-image position-relative">
+                                <img src="@item.AgencyImageBase64" alt="@item.RouteName" class="img-fluid" loading="lazy">
+                            </div>
+                            <div class="tour-content p-4">
+                                <h4>@item.RouteName</h4>
+                                <div class="tour-meta">
+                                    <span class="group-size small"><i class="bi bi-people"></i> Max @item.NoOfSeats Seats</span>
+                                    <span class="ms-3 small"><i class="bi bi-calendar-event"></i> @item.Date.ToShortDateString()</span>
+                                </div>
+                                <p class="mt-2">Agency: <strong>@item.AgencyName</strong></p>
+                                <div class="tour-highlights">
+                                    <span><i class="bi bi-telephone"></i> @item.Agencynumber</span>
+                                </div>
+
+                                <div class="tour-action mt-3">
+                                    @{
+                                        var userId = ViewBag.UserId as string;
+                                        bool isUserBooked = item.Reservations?.Any(r => r.UserId == userId) ?? false;
+                                        int reservedCount = item.Reservations?.Count ?? 0;
+                                        int availableSeats = Math.Max(item.NoOfSeats - reservedCount, 0);
+                                    }
+
+                                    @if (User.Identity.IsAuthenticated)
+                                    {
+                                        if (isUserBooked)
+                                        {
+                                            <button class="btn-book cbook-btn" data-id="@item.Id" style="background-color: #dc3545; border-color: #dc3545;">Cancel</button>
+                                            <span class="ms-2 fw-bold text-success">Booked</span>
+                                        }
+                                        else if (availableSeats > 0)
+                                        {
+                                            <a asp-controller="Home" asp-action="Booking" asp-route-id="@item.Id" class="btn-book">Book Now</a>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-danger fw-bold">Fully Booked</span>
+                                        }
+                                        <div class="tour-rating mt-2"><span>@availableSeats Seats Available</span></div>
+                                    }
+                                    else
+                                    {
+                                        <a href="/Account/Login" class="btn-book">Login to Book</a>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+@* Anti-forgery token for AJAX *@
+<form id="antiForgeryForm" style="display:none;">
+    @Html.AntiForgeryToken()
+</form>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#featured-tours').on('click', '.cbook-btn', function () {
+                var id = $(this).data('id');
+                Swal.fire({
+                    title: 'Cancel Reservation?',
+                    text: "Are you sure you want to cancel this booking?",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#dc3545',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Yes, cancel it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        Swal.fire({ title: 'Canceling...', allowOutsideClick: false, didOpen: () => { Swal.showLoading(); } });
+                        $.ajax({
+                            url: '@Url.Action("CancelReserveTrip", "Home")',
+                            type: 'POST',
+                            data: { id: id },
+                            beforeSend: function (xhr) {
+                                var token = $('#antiForgeryForm input[name="__RequestVerificationToken"]').val();
+                                if (token) xhr.setRequestHeader('RequestVerificationToken', token);
+                            },
+                            success: function (response) {
+                                if (response.status) {
+                                    Swal.fire({ icon: 'success', title: 'Success', text: 'Canceled successfully.' }).then(() => { location.reload(); });
+                                } else {
+                                    Swal.fire({ icon: 'error', title: 'Error', text: response.message });
+                                }
+                            },
+                            error: function () { Swal.fire({ icon: 'error', title: 'Server Error' }); }
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+}

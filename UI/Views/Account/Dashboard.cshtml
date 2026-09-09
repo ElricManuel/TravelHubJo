@@ -1,0 +1,185 @@
+﻿@model UI.Models.ChangePasswordViewModel
+@{
+    ViewData["Title"] = "Account Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var loggedEmail = User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value ?? Model.Email;
+}
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<style>
+    /* Theme-aware dashboard cards */
+    [data-bs-theme="dark"] .card,
+    [data-bs-theme="dark"] .list-group-item {
+        background-color: #1e1e1e !important;
+        color: #ffffff !important;
+        border-color: #333 !important;
+    }
+
+        [data-bs-theme="dark"] .list-group-item:hover {
+            background-color: #2b2b2b !important;
+        }
+
+    [data-bs-theme="dark"] .dashboard-stat-card {
+        background-color: #1a1a1a !important;
+    }
+
+    [data-bs-theme="dark"] .bg-white {
+        background-color: #2b2b2b !important;
+    }
+
+    [data-bs-theme="dark"] .form-control-theme {
+        background-color: #2b2b2b !important;
+        color: #ffffff !important;
+        border: 1px solid #444 !important;
+    }
+
+    /* Light mode specific tweaks */
+    [data-bs-theme="light"] .dashboard-stat-card {
+        background-color: #f8fafc !important;
+    }
+
+    .form-control-theme:read-only {
+        opacity: 0.7;
+        cursor: not-allowed;
+    }
+</style>
+
+<div class="page-title dark-background" style="background-image:url(/assets2/img/Header1.jpg); padding: 80px 0 60px 0;">
+    <div class="container position-relative">
+        <h1>My Account</h1>
+        <nav class="breadcrumbs">
+            <ol>
+                <li><a asp-action="Index" asp-controller="Home">Home</a></li>
+                <li class="current">Dashboard</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<section id="dashboard" class="dashboard section mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 col-md-5">
+                <div class="card mb-4 border-0 shadow-sm" style="border-radius: 15px;">
+                    <div class="card-body p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                                <i class="bi bi-person-circle fs-3"></i>
+                            </div>
+                            <div class="ms-3">
+                                <h6 class="mb-0 fw-bold">@Model.FirstName @Model.LastName</h6>
+                                <small class="text-muted text-uppercase" style="font-size: 10px; letter-spacing: 1px;">Member</small>
+                            </div>
+                        </div>
+                        <div class="list-group list-group-flush">
+                            <a asp-action="Dashboard" class="list-group-item list-group-item-action border-0 px-0 fw-bold text-primary">
+                                <i class="bi bi-person-vcard-fill me-2"></i> My Profile
+                            </a>
+                            <a asp-action="DashboardChangePassword" class="list-group-item list-group-item-action border-0 px-0">
+                                <i class="bi bi-shield-lock me-2 text-primary"></i> Change Password
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-4 border-0 shadow-sm" style="border-radius: 15px;">
+                    <div class="card-body p-4">
+                        <h6 class="fw-bold mb-3 small text-muted text-uppercase">Travel Management</h6>
+                        <div class="list-group list-group-flush">
+                            <a asp-action="MyReservations" class="list-group-item list-group-item-action border-0 px-0 d-flex justify-content-between align-items-center">
+                                <span><i class="bi bi-calendar2-check me-2 text-success"></i> My Reservations</span>
+                                <span class="badge rounded-pill bg-success text-white">@Model.ActiveReservationsCount</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 px-2">
+                    <a asp-controller="Account" asp-action="Logout" class="btn btn-outline-danger w-100 rounded-pill">
+                        <i class="bi bi-box-arrow-right me-2"></i> Logout
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-8 col-md-7">
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <div class="card border-0 shadow-sm h-100 dashboard-stat-card" style="border-radius: 15px;">
+                            <div class="card-body p-4 text-center">
+                                <div class="bg-white shadow-sm rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 60px; height: 60px;">
+                                    <i class="bi bi-calendar-check fs-2 text-success"></i>
+                                </div>
+                                <h3 class="fw-bold mb-1">@Model.ActiveReservationsCount</h3>
+                                <p class="text-muted small text-uppercase mb-0" style="letter-spacing: 1px;">Active Bookings</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card border-0 shadow-sm h-100 dashboard-stat-card" style="border-radius: 15px; position: relative; overflow: hidden;">
+                            <span class="badge bg-warning text-dark position-absolute" style="top: 10px; right: 10px; font-size: 0.7rem; z-index: 1;">COMING SOON</span>
+
+                            <div class="card-body p-4 text-center">
+                                <div class="bg-white shadow-sm rounded-circle d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 60px; height: 60px;">
+                                    <i class="bi bi-star fs-2 text-warning"></i>
+                                </div>
+                                <h3 class="fw-bold mb-1">0</h3>
+                                <p class="text-muted small text-uppercase mb-0" style="letter-spacing: 1px;">Loyalty Points</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card border-0 shadow-sm" style="border-radius: 15px;">
+                    <div class="card-header py-3 border-0 bg-transparent">
+                        <h5 class="mb-0 fw-bold"><i class="bi bi-person-gear me-2 text-primary"></i>Edit Personal Details</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <form asp-action="UpdateProfile" method="post" id="profileForm">
+                            @Html.AntiForgeryToken()
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="FirstName" class="form-label fw-bold small">First Name</label>
+                                    <input asp-for="FirstName" class="form-control bg-light p-3 form-control-theme" style="border-radius: 10px;" placeholder="First Name" />
+                                    <span asp-validation-for="FirstName" class="text-danger small"></span>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="LastName" class="form-label fw-bold small">Last Name</label>
+                                    <input asp-for="LastName" class="form-control bg-light p-3 form-control-theme" style="border-radius: 10px;" placeholder="Last Name" />
+                                    <span asp-validation-for="LastName" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="Email" class="form-label fw-bold small">Email Address</label>
+                                    <input asp-for="Email" class="form-control bg-light p-3 form-control-theme" style="border-radius: 10px;" readonly value="@loggedEmail" />
+                                </div>
+                                <div class="col-md-6 mb-4">
+                                    <label asp-for="PhoneNumber" class="form-label fw-bold small">Phone Number</label>
+                                    <input asp-for="PhoneNumber" class="form-control bg-light p-3 form-control-theme" style="border-radius: 10px;" placeholder="+962 7XXXXXXXX" />
+                                    <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-primary px-5 py-3 fw-bold w-100" type="submit" style="border-radius: 10px;">
+                                <i class="bi bi-save me-2"></i> Update Profile
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    @if (TempData["StatusMessage"] != null)
+    {
+        <script>
+            Swal.fire({ icon: 'success', title: 'Profile Updated', text: '@TempData["StatusMessage"]', confirmButtonColor: '#0d6efd' });
+        </script>
+    }
+}

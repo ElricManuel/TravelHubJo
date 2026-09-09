@@ -1,0 +1,190 @@
+﻿@using Domain.Entities
+@model RegisterViewModel
+
+@{
+    ViewData["Title"] = "Register";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* Theme-aware registration card */
+    [data-bs-theme="dark"] .card {
+        background-color: #1e1e1e !important;
+        border: 1px solid #333 !important;
+    }
+
+    [data-bs-theme="dark"] .card-header {
+        background-color: transparent !important;
+        border-bottom: 1px solid #333 !important;
+    }
+
+        [data-bs-theme="dark"] .card-header h3 {
+            color: #ffffff !important;
+        }
+
+    /* Input and Group Text adaptation */
+    [data-bs-theme="dark"] .form-control-theme {
+        background-color: #2b2b2b !important;
+        color: #fff !important;
+        border: 1px solid #444 !important;
+    }
+
+    [data-bs-theme="dark"] .input-group-text {
+        background-color: #2b2b2b !important;
+        border: 1px solid #444 !important;
+        color: #fff !important;
+    }
+
+    [data-bs-theme="dark"] ::placeholder {
+        color: #888 !important;
+    }
+
+    /* Default Light Mode Styles */
+    .form-control-theme {
+        background-color: #f8f9fa;
+        border: none;
+    }
+</style>
+
+<div class="page-title dark-background" data-aos="fade" style="background-image:url(/assets2/img/Header1.jpg); padding: 80px 0 60px 0;">
+    <div class="container position-relative">
+        <h1>Register</h1>
+        <p>Create a new account to start booking trips with Travel-Hub JO.</p>
+        <nav class="breadcrumbs">
+            <ol>
+                <li><a asp-action="Index" asp-controller="Home">Home</a></li>
+                <li class="current">Register</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<section id="register" class="register section mt-5">
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row justify-content-center">
+            <div class="col-lg-7 col-md-10">
+                <div class="card border-0 shadow-sm" style="border-radius: 15px;">
+                    @* Removed bg-white *@
+                    <div class="card-header py-4 border-0 text-center bg-transparent">
+                        <h3 class="mb-0 fw-bold">
+                            <i class="bi bi-person-plus me-2 text-primary"></i>Create Account
+                        </h3>
+                        <p class="text-muted small mt-2">Join us to explore the best travel experiences</p>
+                    </div>
+
+                    <div class="card-body p-4 pt-0">
+                        <form asp-action="Register" method="post">
+                            @Html.AntiForgeryToken()
+                            <div asp-validation-summary="ModelOnly" class="text-danger mb-3 small"></div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="FirstName" class="form-label fw-bold small">First Name</label>
+                                    @* Changed bg-light to form-control-theme *@
+                                    <input asp-for="FirstName" class="form-control form-control-theme p-3"
+                                           style="border-radius: 10px;" placeholder="First name" />
+                                    <span asp-validation-for="FirstName" class="text-danger small"></span>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="LastName" class="form-label fw-bold small">Last Name</label>
+                                    <input asp-for="LastName" class="form-control form-control-theme p-3"
+                                           style="border-radius: 10px;" placeholder="Last name" />
+                                    <span asp-validation-for="LastName" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="Email" class="form-label fw-bold small">Email Address</label>
+                                <input asp-for="Email" class="form-control form-control-theme p-3"
+                                       style="border-radius: 10px;" placeholder="name@example.com" />
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="PhoneNumber" class="form-label fw-bold small">Phone Number</label>
+                                <input asp-for="PhoneNumber" class="form-control form-control-theme p-3"
+                                       style="border-radius: 10px;" placeholder="+962 7X XXX XXXX" />
+                                <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label asp-for="Password" class="form-label fw-bold small">Password</label>
+                                    <div class="input-group">
+                                        <input asp-for="Password" type="password" class="form-control form-control-theme p-3"
+                                               style="border-radius: 10px 0 0 10px;" placeholder="••••••••" id="passwordInput" />
+                                        <span class="input-group-text bg-transparent border-0"
+                                              style="border-radius: 0 10px 10px 0; cursor: pointer; border-left: none !important;"
+                                              onclick="togglePassword('passwordInput', 'passwordIcon')">
+                                            <i class="bi bi-eye" id="passwordIcon"></i>
+                                        </span>
+                                    </div>
+                                    <span asp-validation-for="Password" class="text-danger small"></span>
+                                </div>
+
+                                <div class="col-md-6 mb-4">
+                                    <label asp-for="ConfirmPassword" class="form-label fw-bold small">Confirm Password</label>
+                                    <div class="input-group">
+                                        <input asp-for="ConfirmPassword" type="password" class="form-control form-control-theme p-3"
+                                               style="border-radius: 10px 0 0 10px;" placeholder="••••••••" id="confirmPasswordInput" />
+                                        <span class="input-group-text bg-transparent border-0"
+                                              style="border-radius: 0 10px 10px 0; cursor: pointer; border-left: none !important;"
+                                              onclick="togglePassword('confirmPasswordInput', 'confirmPasswordIcon')">
+                                            <i class="bi bi-eye" id="confirmPasswordIcon"></i>
+                                        </span>
+                                    </div>
+                                    <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100 py-3 fw-bold btn-register-main">
+                                Create My Account
+                            </button>
+
+                            <div class="text-center mt-4">
+                                <p class="small text-muted">
+                                    Already have an account?
+                                    <a asp-action="Login" class="text-primary fw-bold text-decoration-none">Sign In</a>
+                                </p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function togglePassword(inputId, iconId) {
+            var input = document.getElementById(inputId);
+            var icon = document.getElementById(iconId);
+            if (input.type === "password") {
+                input.type = "text";
+                icon.classList.remove("bi-eye");
+                icon.classList.add("bi-eye-slash");
+            } else {
+                input.type = "password";
+                icon.classList.remove("bi-eye-slash");
+                icon.classList.add("bi-eye");
+            }
+        }
+    </script>
+}
+
+<style>
+    /* Button needs to remain visible and high contrast in both themes */
+    .btn-register-main {
+        border-radius: 10px;
+        background-color: var(--accent-color, #000) !important;
+        border: none;
+        color: #fff !important;
+    }
+
+    [data-bs-theme="dark"] .btn-register-main {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+    }
+</style>

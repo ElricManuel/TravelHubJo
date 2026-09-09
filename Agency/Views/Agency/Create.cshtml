@@ -1,0 +1,118 @@
+﻿@model Domain.DTO.AdminDtos.AgencyDto
+@{
+    ViewData["Title"] = "Create New Agency";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var controller = this.ViewContext.RouteData.Values["controller"].ToString();
+}
+<div class="container-xxl flex-grow-1 container-p-y" id="app">
+    <h4 class="fw-bold py-3 mb-4"><span class="text-muted fw-light">Dashboard/</span>Create New Agency</h4>
+    <div class="row">
+        <div class="col-12-xl">
+            <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"></h5>
+                </div>
+                <div class="card-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label" style="color:red">*</label>
+                            <label class="form-label">Name</label>
+                            <input type="text" name="Name" id="Name" class="form-control" placeholder="Enter the name">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" style="color:red">*</label>
+                            <label class="form-label">Email</label>
+                            <input type="text" class="form-control" name="Email" id="Email" placeholder="Enter the email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" style="color:red">*</label>
+                            <label class="form-label">Password</label>
+                            <input type="text" name="Password" id="Password" class="form-control" placeholder="Enter the password">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" style="color:red">*</label>
+                            <label class="form-label">Phone Number</label>
+                            <input type="number" name="PhoneNumber" id="PhoneNumber" class="form-control" placeholder="Enter the phone number">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" style="color:red">*</label>
+                            <label class="form-label">Address</label>
+                            <input type="text" class="form-control" name="Address" id="Address" placeholder="Enter the address" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" style="color:red">*</label>
+                            <label class="form-label">Car Type</label>
+                            <input type="text" class="form-control" name="car" id="car" placeholder="Enter the car type" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" style="color:red">*</label>
+                            <label class="form-label">Plate Number</label>
+                            <input type="text" class="form-control" name="PlateNumber" id="PlateNumber" placeholder="Enter the plate number" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" style="color:red">*</label>
+                            <label class="form-label">Profile Image</label>
+                            <input type="file" class="form-control" name="ProfileImage" id="ProfileImage" placeholder="Attach profile image" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" style="color:red">*</label>
+                            <label class="form-label">ID Image</label>
+                            <input type="file" class="form-control" name="IdImage" id="IdImage" placeholder="Attach ID image" required>
+                        </div>
+                        <div class="mb-3" id="CategoryDiv">
+                            <label class="form-label" style="color:red">*</label>
+                            <label class="form-label">Route</label>
+                            <select class="form-select" name="RouteId" id="RouteId" style="width:100%">
+                                <option value="0">Choose Route</option>
+                            </select>
+                        </div>
+                        <button type="button" class="btn btn-primary d-inline" id="CreateButton" onclick="CreateData()">Create</button>
+                        <button class="btn btn-primary d-none" type="button" id="LoadingButton" disabled>
+                            <span class="spinner-border me-1" role="status" aria-hidden="true"></span>
+                            Creating...
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="~/js/site.js"></script>
+<script>
+    $(document).ready(function () {
+        GetRoutes();
+    });
+    function CreateData() {
+        var Name = $('#Name').val();
+        var Email = $('#Email').val();
+        var Address = $('#Address').val();
+        var RouteId = $('#RouteId').val();
+        var PhoneNumber = $('#PhoneNumber').val();
+        var Password = $('#Password').val();
+        var Car = $('#Car').val();
+        var PlateNumber = $('#PlateNumber').val();
+        var ProfileImage = document.getElementById("ProfileImage").files;
+        var IdImage = document.getElementById("IdImage").files;
+
+        if (!Name && !MainDescription) {
+            OpenMessageModal("warning", "Please enter the required fields");
+            return false;
+        }
+
+        ShowLoadingButton("CreateButton", "LoadingButton");
+
+        var formData = new FormData();
+        formData.append("Name", Name);
+        formData.append("Email", Email);
+        formData.append("Address", Address);
+        formData.append("RouteId", RouteId);
+        formData.append("PhoneNumber", PhoneNumber);
+        formData.append("Password", Password);
+        formData.append("Car", Car);
+        formData.append("PlateNumber", PlateNumber);
+        formData.append("ProfileImage", ProfileImage[0]);
+        formData.append("IdImage", IdImage[0]);
+
+        Create("@controller", formData);
+    }
+</script>

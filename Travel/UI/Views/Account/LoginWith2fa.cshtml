@@ -1,0 +1,48 @@
+﻿@model UI.Models.LoginWith2faViewModel
+@{
+    ViewData["Title"] = "Two-Factor Authentication";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-title dark-background" data-aos="fade" style="background-image: url(~/assets2/img/travel/showcase-8.webp);">
+    <div class="container position-relative">
+        <h1>Two-Factor Authentication</h1>
+        <p>Please enter the code from your authenticator app.</p>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container" data-aos="fade-up">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header text-white text-center" style="background-color:black !important;">
+                        <h2>Verify Code</h2>
+                    </div>
+                    <div class="card-body p-4">
+                        <form method="post" asp-action="LoginWith2fa" asp-route-returnUrl="@Model.ReturnUrl">
+                            <input asp-for="RememberMe" type="hidden" />
+                            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                            <div class="mb-3">
+                                <label asp-for="TwoFactorCode" class="form-label">Authenticator Code</label>
+                                <input asp-for="TwoFactorCode" class="form-control" autocomplete="off" placeholder="XXXXXX" />
+                                <span asp-validation-for="TwoFactorCode" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-3 form-check">
+                                <input asp-for="RememberMachine" class="form-check-input" />
+                                <label asp-for="RememberMachine" class="form-check-label">
+                                    Don't ask again on this browser
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary w-100" style="background-color:black; border-color:black;">Log in</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

@@ -1,0 +1,82 @@
+﻿@model Domain.DTO.AdminDtos.RouteDto
+@{
+    ViewData["Title"] = "Create New Route";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var controller = this.ViewContext.RouteData.Values["controller"].ToString();
+}
+<div class="container-xxl flex-grow-1 container-p-y" id="app">
+    <h4 class="fw-bold py-3 mb-4"><span class="text-muted fw-light">Dashboard/</span>Create New Category</h4>
+    <div class="row">
+        <div class="col-12">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <form id="createRouteForm">
+                        <input type="hidden" name="Price" id="Price" value="0">
+
+                        <div class="mb-3">
+                            <label class="form-label" style="color:red">*</label>
+                            <label class="form-label">Name</label>
+                            <input type="text" name="Name" id="Name" class="form-control" placeholder="Enter the name">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Image Preview</label>
+                            <div class="mt-2">
+                                <img id="imagePreview" height="150" width="150" class="img-thumbnail" style="object-fit:cover; display:none;" />
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Display Image</label>
+                            <input type="file" class="form-control" name="PrivewImage" id="PrivewImage">
+                        </div>
+
+                        <button type="button" class="btn btn-primary d-inline" id="CreateButton" onclick="CreateData()">Create</button>
+                        <button class="btn btn-primary d-none" type="button" id="LoadingButton" disabled>
+                            <span class="spinner-border me-1" role="status" aria-hidden="true"></span> Creating...
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $('#PrivewImage').change(function (event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    $('#imagePreview').attr('src', e.target.result).show();
+                }
+                reader.readAsDataURL(file);
+            } else {
+                $('#imagePreview').hide().attr('src', '');
+            }
+        });
+    });
+
+    function CreateData() {
+        var Name = $('#Name').val();
+        var Price = $('#Price').val();
+        var PrivewImage = document.getElementById("PrivewImage").files;
+
+        if (!Name) {
+            OpenMessageModal("warning", "Please enter the category name.");
+            return false;
+        }
+
+        ShowLoadingButton("CreateButton", "LoadingButton");
+        var formData = new FormData();
+        formData.append("Price", Price);
+        formData.append("Name", Name);
+
+        if (PrivewImage.length > 0) {
+            formData.append("PrivewImage", PrivewImage[0]);
+        }
+
+        Create("@controller", formData);
+    }
+</script>

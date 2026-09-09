@@ -1,0 +1,56 @@
+﻿@model Domain.DTO.AdminDtos.FAQDto
+@{
+    ViewData["Title"] = "Create New Question";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var controller = this.ViewContext.RouteData.Values["controller"].ToString();
+}
+<div class="container-xxl flex-grow-1 container-p-y" id="app">
+    <h4 class="fw-bold py-3 mb-4"><span class="text-muted fw-light">Dashboard/</span>Create New Question</h4>
+    <div class="row">
+        <div class="col-12-xl">
+            <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"></h5>
+                </div>
+                <div class="card-body">
+                    <form>
+                        <div class="mb-3">
+                            <label class="form-label" style="color:red">*</label>
+                            <label class="form-label">Question</label>
+                            <input type="text" name="Question" id="Question" class="form-control" placeholder="Enter the question">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label" style="color:red">*</label>
+                            <label class="form-label">Answer</label>
+                            <input type="text" class="form-control" name="Answer" id="Answer" placeholder="Enter the answer" required>
+                        </div>
+                        <button type="button" class="btn btn-primary d-inline" id="CreateButton" onclick="CreateData()">Create</button>
+                        <button class="btn btn-primary d-none" type="button" id="LoadingButton" disabled>
+                            <span class="spinner-border me-1" role="status" aria-hidden="true"></span>
+                            Creating...
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    function CreateData() {
+        var Question = $('#Question').val();
+        var Answer = $('#Answer').val();
+
+        if (!Question && !Answer) {
+            OpenMessageModal("warning", "Please enter the required fields");
+            return false;
+        }
+
+        ShowLoadingButton("CreateButton", "LoadingButton");
+
+        var formData = new FormData();
+        formData.append("Question", Question);
+        formData.append("Answer", Answer);
+
+        Create("@controller", formData);
+    }
+</script>

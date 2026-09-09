@@ -1,0 +1,62 @@
+﻿@using Domain.Entities
+@model LoginViewModel
+
+@{
+    ViewData["Title"] = "Login";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Page Title (New Theme) -->
+<div class="page-title dark-background" data-aos="fade" style="background-image: url(~/assets2/img/travel/showcase-8.webp);">
+    <div class="container position-relative">
+        <h1>Login</h1>
+        <p>Access your Travel-Hub JO account to book and manage your trips.</p>
+        <nav class="breadcrumbs">
+            <ol>
+                <li><a asp-action="Index" asp-controller="Home">Home</a></li>
+                <li class="current">Login</li>
+            </ol>
+        </nav>
+    </div>
+</div><!-- End Page Title -->
+<section id="login" class="login section">
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow-sm border-0" style="border-radius: 8px;">
+                    <div class="card-header text-white text-center" style="background-color:black !important; border-top-left-radius: 8px; border-top-right-radius: 8px;">
+                        <h2>Login</h2>
+                    </div>
+                    <div class="card-body p-4">
+                        <form asp-action="Login" method="post">
+                            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                            <div class="mb-3">
+                                <label asp-for="Email" class="form-label"></label>
+                                <input asp-for="Email" class="form-control" placeholder="Enter your email" />
+                                <span asp-validation-for="Email" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-3">
+                                <label asp-for="Password" class="form-label"></label>
+                                <input asp-for="Password" class="form-control" type="password" placeholder="Enter your password" />
+                                <span asp-validation-for="Password" class="text-danger"></span>
+                            </div>
+
+                            <div class="mb-3 form-check">
+                                <input asp-for="RememberMe" type="checkbox" class="form-check-input" />
+                                <label asp-for="RememberMe" class="form-check-label">Remember Me</label>
+                            </div>
+
+                            <!-- Kept your custom black button style -->
+                            <button type="submit" class="btn btn-primary w-100" style="background-color:black; border-color:black;">Login</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

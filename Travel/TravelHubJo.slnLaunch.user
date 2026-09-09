@@ -1,0 +1,19 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "Admin\\Admin.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "UI\\UI.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "Agency\\Agency.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

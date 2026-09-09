@@ -1,0 +1,67 @@
+﻿@using Domain.DTO.UIDtos
+@model List<AgencyDto>
+@{
+    ViewData["Title"] = "Agencies";
+}
+
+<main class="main">
+
+    <div class="page-title dark-background" data-aos="fade" style="background-image: url(/assets2/img/Header1.jpg);">
+        <div class="container position-relative">
+            <h1>Our Partner Agencies</h1>
+            <p>We partner with the best agencies in Jordan to bring you amazing trips.</p>
+            <nav class="breadcrumbs">
+                <ol>
+                    <li><a asp-action="Index">Home</a></li>
+                    <li class="current">Agencies</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <section id="travel-destinations" class="travel-destinations section">
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+            <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="300">
+
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var agency in Model)
+                    {
+                        <div class="col-lg-4 col-md-6 destination-item isotope-item">
+
+                            <a asp-action="AgencyDetails" asp-route-id="@agency.Id" class="destination-tile">
+
+                                <div class="tile-image">
+                                    <img src="@(string.IsNullOrEmpty(agency.ImageBase64) ? "/assets2/img/default-agency.jpg" : agency.ImageBase64)"
+                                         alt="@agency.Name" class="img-fluid" loading="lazy">
+
+                                    <div class="overlay-content">
+                                        <div class="destination-info">
+                                            <h4>@agency.Name</h4>
+                                            @* Handling the int? to string conversion safely for the phone number *@
+                                            <p>@(agency.PhoneNumber.ToString() ?? "N/A")</p>
+                                            <div class="destination-stats">
+                                                <span class="tours-available"><i class="bi bi-map"></i> View Trips</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="col-12 text-center" data-aos="fade-up">
+                        <div class="alert alert-info">
+                            No partner agencies found at this time.
+                        </div>
+                    </div>
+                }
+
+            </div>
+        </div>
+
+    </section>
+</main>

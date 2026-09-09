@@ -1,0 +1,166 @@
+﻿@model Domain.DTO.AdminDtos.AgencyDto
+@{
+    ViewData["Title"] = "Edit Agency Information";
+    var controller = this.ViewContext.RouteData.Values["controller"].ToString();
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    bool hasImage = !string.IsNullOrEmpty(Model.ImageBase64);
+}
+
+<div class="container-xxl flex-grow-1 container-p-y" id="app">
+    <h4 class="fw-bold py-3 mb-4">
+        <span class="text-muted fw-light">Dashboard/</span>Edit Agency Information
+    </h4>
+
+    <div class="row">
+        <div class="col-xl-12">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <form id="editAgencyForm">
+                        <div class="mb-3">
+                            <label class="form-label text-danger">*</label>
+                            <label class="form-label">Name</label>
+                            <input type="text" name="Name" id="Name" class="form-control" value="@Model.Name" placeholder="Enter the name">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label text-danger">*</label>
+                            <label class="form-label">Details</label>
+                            <input type="text" name="Details" id="Details" class="form-control" value="@Model.Details" placeholder="Enter the Details">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label text-danger">*</label>
+                            <label class="form-label">Email</label>
+                            <input type="text" class="form-control" name="Email" id="Email" value="@Model.Email" placeholder="Enter the email" required>
+                        </div>
+
+                        <div class="mb-3 form-password-toggle">
+                            <label class="form-label text-danger">*</label>
+                            <label class="form-label">Password</label>
+                            <div class="input-group input-group-merge">
+                                <input type="password" name="Password" id="Password" value="@Model.Password" class="form-control" placeholder="Enter the password">
+                                <span class="input-group-text cursor-pointer" id="togglePassword">
+                                    <i class="bx bx-hide"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label text-danger">*</label>
+                            <label class="form-label">Phone Number</label>
+                            <input type="number" name="PhoneNumber" id="PhoneNumber" class="form-control" value="@Model.PhoneNumber" placeholder="Enter the phone number">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label text-danger">*</label>
+                            <label class="form-label">Address</label>
+                            <input type="text" class="form-control" name="Address" id="Address" value="@Model.Address" placeholder="Enter the address" required>
+                        </div>
+
+                        <div class="mb-3" id="PreviewContainer" style="@(hasImage ? "" : "display:none;")">
+                            <label class="form-label">Current Image</label>
+                            <div class="mt-2 d-flex align-items-center gap-3">
+                                <img src="@Model.ImageBase64" id="imagePreview" height="150" width="150" class="img-thumbnail" style="object-fit:cover" />
+                                <button type="button" class="btn btn-outline-danger" id="RemoveImageBtn">
+                                    <i class="bx bx-trash-alt"></i> Remove Photo
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Profile Image (Optional)</label>
+                            <input type="file" class="form-control" name="ProfileImage" id="ProfileImage" style="max-width: 300px;">
+                        </div>
+
+                        <hr />
+
+                        <button type="button" class="btn btn-primary d-inline" id="EditButton" onclick="EditData()">Edit</button>
+                        <button class="btn btn-primary d-none" type="button" id="LoadingButton" disabled>
+                            <span class="spinner-border me-1" role="status" aria-hidden="true"></span>
+                            Editing...
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/js/site.js"></script>
+<script>
+    let isImageRemoved = false;
+    const togglePassword = document.querySelector('#togglePassword');
+    const passwordInput = document.querySelector('#Password');
+
+    togglePassword.addEventListener('click', () => {
+        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+        passwordInput.setAttribute('type', type);
+        const icon = togglePassword.querySelector('i');
+        icon.classList.toggle('bx-show');
+        icon.classList.toggle('bx-hide');
+    });
+
+    $(document).ready(function () {
+        $('#RemoveImageBtn').click(function () {
+            $('#imagePreview').attr('src', '');
+            $('#ProfileImage').val('');
+            $('#PreviewContainer').hide();
+            isImageRemoved = true;
+        });
+
+        $('#ProfileImage').change(function (event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    $('#imagePreview').attr('src', e.target.result);
+                    $('#PreviewContainer').show();
+                }
+                reader.readAsDataURL(file);
+                isImageRemoved = false;
+            } else {
+                var originalImg = "@Model.ImageBase64";
+                if (originalImg && !isImageRemoved) {
+                    $('#imagePreview').attr('src', originalImg);
+                    $('#PreviewContainer').show();
+                } else {
+                    $('#PreviewContainer').hide();
+                }
+            }
+        });
+    });
+
+    function EditData() {
+        var Name = $('#Name').val();
+        var Email = $('#Email').val();
+        var Address = $('#Address').val();
+        var PhoneNumber = $('#PhoneNumber').val();
+        var Password = $('#Password').val();
+        var Details = $('#Details').val();
+        var ProfileImageInput = document.getElementById("ProfileImage");
+
+        if (!Name || !Email) {
+            OpenMessageModal("warning", "Please fill in Name and Email.");
+            return false;
+        }
+
+        ShowLoadingButton("EditButton", "LoadingButton");
+
+        var formData = new FormData();
+        formData.append("Id", "@Model.Id");
+        formData.append("Name", Name);
+        formData.append("Email", Email);
+        formData.append("Address", Address);
+        formData.append("PhoneNumber", PhoneNumber);
+        formData.append("Password", Password);
+        formData.append("Details", Details);
+
+        if (isImageRemoved) {
+            formData.append("ProfileImage", "");
+        } else if (ProfileImageInput.files.length > 0) {
+            formData.append("ProfileImage", ProfileImageInput.files[0]);
+        }
+
+        Edit("@controller", formData);
+    }
+</script>

@@ -1,0 +1,135 @@
+﻿@using Domain.DTO.UIDtos
+@model List<TripsDto>
+@{
+    ViewData["Title"] = "Available Trips";
+    Layout = "~/Views/Shared/_Layout.cshtml"; // This line is CRITICAL
+}
+
+<section id="travel-hero" class="travel-hero section dark-background">
+    <div class="hero-background">
+        <video autoplay="" muted="" loop="">
+            <source src="~/assets2/img/travel/video-2.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+    </div>
+    <div class="container position-relative">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <div class="hero-text" data-aos="fade-up" data-aos-delay="100">
+                    <h1 class="hero-title">Discover Your Perfect Journey</h1>
+                    <p class="hero-subtitle">Find and book your next trip with ease. We partner with the best agencies to get you to your destination.</p>
+                    <div class="hero-buttons">
+                        <a href="#featured-tours" class="btn btn-primary me-3">Start Exploring</a>
+                    </div>
+                </div>
+            </div>
+    </div>
+</section>
+<section id="featured-tours" class="featured-tours section">
+
+    <div class="container section-title" data-aos="fade-up">
+        <h2>Available Trips</h2>
+        <div><span>Check Our</span> <span class="description-title">Available Trips</span></div>
+    </div>
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row gy-4">
+
+@* to get the avalibale trips*@           
+    @foreach (var item in Model)
+            {
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="tour-card">
+                        <div class="tour-image">
+                            <img src="@item.AgencyImageBase64" alt="@item.RouteName" class="img-fluid" loading="lazy">
+                        </div>
+                        <div class="tour-content">
+                            <h4>@item.RouteName</h4>
+                            <div class="tour-meta">
+                                <span class="group-size"><i class="bi bi-people"></i> Max @item.NoOfSeats Seats</span>
+                            </div>
+                            <p>Agency: <strong>@item.AgencyName</strong></p>
+                            <div class="tour-highlights">
+                                <span><i class="bi bi-telephone"></i> @item.Agencynumber</span>
+                            </div>
+
+                            <div class="tour-action">
+                                @{
+                                    var userId = ViewBag.UserId as string;
+
+                                    bool isUserBooked = false;
+                                    if (item.Reservations != null && userId != null)
+                                    {
+                                        isUserBooked = item.Reservations.Any(r => r.UserId == userId);
+                                    }
+                                    int reservedCount = item.Reservations?.Count ?? 0;
+                                    int availableSeats = Math.Max(item.NoOfSeats - reservedCount, 0);
+                                }
+
+                                @if (User.Identity.IsAuthenticated)
+                                {
+                                    if (isUserBooked)
+                                    {
+                                        <button class="btn-book cbook-btn" data-id="@item.Id" style="background-color: #dc3545; border-color: #dc3545;">Cancel</button>
+                                        <span class="ms-2 fw-bold text-success">Booked</span>
+                                    }
+                                    else if (availableSeats > 0)
+                                    {
+                                        // --- THIS IS THE MODIFIED LINE ---
+                                        // Changed from <button> to <a> and using asp- tags to build the URL
+                                        <a asp-controller="Home" asp-action="Booking" asp-route-id="@item.Id" class="btn-book">Book Now</a>
+                                    }
+                                    else
+                                    {
+                                        <span class="text-danger fw-bold">Fully Booked</span>
+                                    }
+
+                                    <div class="tour-rating">
+                                        <span>@availableSeats Seats Available</span>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <a href="/Account/Login" class="btn-book">Login to Book</a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+       
+        </div>
+    </div>
+</section>
+<section id="why-us" class="why-us section">
+</section>
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+
+            // --- THE ".book-btn" AJAX SCRIPT HAS BEEN REMOVED ---
+
+
+            // The cancel script remains unchanged
+            $('#featured-tours').on('click', '.cbook-btn', function () {
+                var id = $(this).data('id');
+                $.ajax({
+                    url: '@Url.Action("CancelReserveTrip", "Home")',
+                    type: 'PUT',
+                    data: { id: id },
+                    success: function (response) {
+                        if (response.status) {
+                            alert('Booking canceled successfully!');
+                            location.reload();
+                        } else {
+                            alert(response.message || 'An error occurred.');
+                        }
+                    },
+                    error: function () {
+                        alert('Server error while booking the trip.');
+                    }
+                });
+            });
+        });
+    </script>
+}

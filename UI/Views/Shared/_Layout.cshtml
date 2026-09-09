@@ -1,0 +1,209 @@
+﻿@using Microsoft.AspNetCore.Identity
+@using Domain.Entities
+@inject IHttpContextAccessor _httpContextAccessor
+@inject UserManager<User> UserManager
+
+@{
+    var currentUser = await UserManager.GetUserAsync(User);
+    bool is2faPending = false;
+
+    if (User.Identity.IsAuthenticated && currentUser != null)
+    {
+        if (!currentUser.TwoFactorEnabled)
+        {
+            is2faPending = true;
+        }
+    }
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    <title>@ViewData["Title"] - Travel-Hub JO</title>
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+
+    <link href="~/assets2/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+    <link href="~/assets2/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/assets2/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="~/assets2/vendor/aos/aos.css" rel="stylesheet">
+    <link href="~/assets2/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+    <link href="~/assets2/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+    <link href="~/assets2/css/main.css" rel="stylesheet">
+
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-bs-theme', savedTheme);
+        })();
+    </script>
+</head>
+
+<body class="index-page">
+
+    <header id="header" class="header d-flex align-items-center fixed-top">
+        <div class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+
+            <a href="@(is2faPending ? "#" : "/Home/Index")" class="logo d-flex align-items-center me-auto me-xl-0">
+                <img src="~/assets2/img/Logo-Travel-NoBG.png" alt="Travel Hub Logo" style="max-height: 50px;">
+                <h1 class="sitename">Travel-Hub</h1>
+            </a>
+
+            <nav id="navmenu" class="navmenu">
+                @if (!is2faPending)
+                {
+                    <ul>
+                        <li><a href="/Home/Index" class="@(ViewData["Title"]?.ToString() == "Home" ? "active" : "")">Home</a></li>
+                        <li><a href="/Home/Agencies" class="@(ViewData["Title"]?.ToString() == "Agencies" ? "active" : "")">Agencies</a></li>
+                        <li><a href="/Home/Routes" class="@(ViewData["Title"]?.ToString() == "Routes" ? "active" : "")">Routes</a></li>
+                        <li><a href="/Home/AboutUs" class="@(ViewData["Title"]?.ToString() == "About Us" ? "active" : "")">About</a></li>
+                        <li><a href="/Home/FAQ" class="@(ViewData["Title"]?.ToString() == "FAQ" ? "active" : "")">FAQ</a></li>
+                        <li><a href="/Home/ContactUs" class="@(ViewData["Title"]?.ToString() == "Contact Us" ? "active" : "")">Contact</a></li>
+                    </ul>
+                    <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+                }
+            </nav>
+
+            <div class="d-flex gap-2 align-items-center">
+                <button class="btn btn-link nav-link p-2" id="theme-toggle" title="Switch Theme" style="text-decoration: none;">
+                    <i class="bi bi-moon-fill" id="theme-icon" style="font-size: 1.2rem;"></i>
+                </button>
+
+                @if (is2faPending)
+                {
+                    <a class="btn-getstarted" href="/Account/Logout" style="background-color: #dc3545;">Logout</a>
+                }
+                else if (Context.User.Identity.IsAuthenticated)
+                {
+                    <a class="btn-getstarted" href="/Account/Dashboard">
+                        <i class="bi bi-person-circle me-1"></i> My Account
+                    </a>
+                }
+                else
+                {
+                    <a class="btn-getstarted" href="/Account/Login">Login</a>
+                    <a class="btn-getstarted" style="background-color: transparent; border: 1px solid var(--accent-color); color: var(--nav-color);" href="/Account/Register">Register</a>
+                }
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        @RenderBody()
+    </main>
+
+    <footer id="footer" class="footer position-relative" data-bs-theme="dark">
+        <div class="container footer-top">
+            <div class="row gy-4">
+                <div class="col-lg-4 col-md-6 footer-about">
+                    <a href="#" class="d-flex align-items-center">
+                        <span class="sitename">Travel-Hub</span>
+                    </a>
+                    <div class="footer-contact pt-3">
+                        <p>Amman, Jordan</p>
+                        <p><strong>Phone:</strong> <span>+962 79 000 0000</span></p>
+                        <p><strong>Email:</strong> <span>TravelHubJO@gmail.com</span></p>
+                    </div>
+                    <div class="social-links d-flex mt-4">
+                        <a href="#"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+
+                @if (!is2faPending)
+                {
+                    <div class="col-lg-2 col-md-3 footer-links">
+                        <h4>Useful Links</h4>
+                        <ul>
+                            <li><i class="bi bi-chevron-right"></i> <a href="/Home/Index">Home</a></li>
+                            <li><i class="bi bi-chevron-right"></i> <a href="/Home/Agencies">Agencies</a></li>
+                            <li><i class="bi bi-chevron-right"></i> <a href="/Home/Routes">Routes</a></li>
+                            <li><i class="bi bi-chevron-right"></i> <a href="/Home/AboutUs">About us</a></li>
+                            <li><i class="bi bi-chevron-right"></i> <a href="/Home/FAQ">FAQ</a></li>
+                            <li><i class="bi bi-chevron-right"></i> <a href="/Home/TermsAndCondition">Terms of service</a></li>
+                            <li><i class="bi bi-chevron-right"></i> <a href="/Home/Privacy">Privacy policy</a></li>
+                        </ul>
+                    </div>
+                }
+
+                <div class="col-lg-4 col-md-12 footer-links">
+                    <h4>Secured Payments</h4>
+                    <div class="d-flex gap-2 mt-3 bg-white p-2 rounded" style="width: fit-content;">
+                        <img src="~/assets2/img/home1/icon/visa.svg" alt="Visa" style="height:30px;" onerror="this.style.display='none'">
+                        <img src="~/assets2/img/home1/icon/master-card.svg" alt="Mastercard" style="height:30px;" onerror="this.style.display='none'">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="container copyright text-center mt-4">
+            <p>© <span>Copyright</span> <strong class="px-1 sitename">Travel-Hub JO</strong> <span>All Rights Reserved</span></p>
+        </div>
+    </footer>
+
+    <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+    <div id="preloader"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+    <script src="~/assets2/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/assets2/vendor/php-email-form/validate.js"></script>
+    <script src="~/assets2/vendor/aos/aos.js"></script>
+    <script src="~/assets2/vendor/purecounter/purecounter_vanilla.js"></script>
+    <script src="~/assets2/vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="~/assets2/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+    <script src="~/assets2/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+    <script src="~/assets2/vendor/glightbox/js/glightbox.min.js"></script>
+
+    <script src="~/assets2/js/main.js"></script>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const toggleBtn = document.getElementById('theme-toggle');
+            const themeIcon = document.getElementById('theme-icon');
+            const html = document.documentElement;
+
+            const setIcon = (theme) => {
+                if (theme === 'dark') {
+                    themeIcon.classList.remove('bi-moon-fill');
+                    themeIcon.classList.add('bi-sun-fill');
+                    themeIcon.style.color = '#ffc107';
+                } else {
+                    themeIcon.classList.remove('bi-sun-fill');
+                    themeIcon.classList.add('bi-moon-fill');
+                    themeIcon.style.color = 'var(--nav-color)';
+                }
+            };
+
+            const currentTheme = html.getAttribute('data-bs-theme');
+            setIcon(currentTheme);
+
+            toggleBtn.addEventListener('click', () => {
+                const newTheme = html.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+                html.setAttribute('data-bs-theme', newTheme);
+                localStorage.setItem('theme', newTheme);
+                setIcon(newTheme);
+            });
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

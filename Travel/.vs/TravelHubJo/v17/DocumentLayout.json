@@ -1,0 +1,966 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{216A49E9-DB39-4BAC-BC18-FC6C5A4634E6}|Admin\\Admin.csproj|c:\\users\\owner\\downloads\\travel\\travel\\admin\\views\\route\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{216A49E9-DB39-4BAC-BC18-FC6C5A4634E6}|Admin\\Admin.csproj|solutionrelative:admin\\views\\route\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{216A49E9-DB39-4BAC-BC18-FC6C5A4634E6}|Admin\\Admin.csproj|c:\\users\\owner\\downloads\\travel\\travel\\admin\\views\\trips\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{216A49E9-DB39-4BAC-BC18-FC6C5A4634E6}|Admin\\Admin.csproj|solutionrelative:admin\\views\\trips\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{216A49E9-DB39-4BAC-BC18-FC6C5A4634E6}|Admin\\Admin.csproj|c:\\users\\owner\\downloads\\travel\\travel\\admin\\views\\trips\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{216A49E9-DB39-4BAC-BC18-FC6C5A4634E6}|Admin\\Admin.csproj|solutionrelative:admin\\views\\trips\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{216A49E9-DB39-4BAC-BC18-FC6C5A4634E6}|Admin\\Admin.csproj|c:\\users\\owner\\downloads\\travel\\travel\\admin\\views\\trips\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{216A49E9-DB39-4BAC-BC18-FC6C5A4634E6}|Admin\\Admin.csproj|solutionrelative:admin\\views\\trips\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{216A49E9-DB39-4BAC-BC18-FC6C5A4634E6}|Admin\\Admin.csproj|c:\\users\\owner\\downloads\\travel\\travel\\admin\\views\\agency\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{216A49E9-DB39-4BAC-BC18-FC6C5A4634E6}|Admin\\Admin.csproj|solutionrelative:admin\\views\\agency\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{216A49E9-DB39-4BAC-BC18-FC6C5A4634E6}|Admin\\Admin.csproj|c:\\users\\owner\\downloads\\travel\\travel\\admin\\views\\agency\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{216A49E9-DB39-4BAC-BC18-FC6C5A4634E6}|Admin\\Admin.csproj|solutionrelative:admin\\views\\agency\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{216A49E9-DB39-4BAC-BC18-FC6C5A4634E6}|Admin\\Admin.csproj|c:\\users\\owner\\downloads\\travel\\travel\\admin\\views\\agency\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{216A49E9-DB39-4BAC-BC18-FC6C5A4634E6}|Admin\\Admin.csproj|solutionrelative:admin\\views\\agency\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{216A49E9-DB39-4BAC-BC18-FC6C5A4634E6}|Admin\\Admin.csproj|c:\\users\\owner\\downloads\\travel\\travel\\admin\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{216A49E9-DB39-4BAC-BC18-FC6C5A4634E6}|Admin\\Admin.csproj|solutionrelative:admin\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|c:\\users\\owner\\downloads\\travel\\travel\\ui\\views\\home\\routes.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|solutionrelative:ui\\views\\home\\routes.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|c:\\users\\owner\\downloads\\travel\\travel\\ui\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|solutionrelative:ui\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|c:\\users\\owner\\downloads\\travel\\travel\\ui\\views\\home\\booking.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|solutionrelative:ui\\views\\home\\booking.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|c:\\users\\owner\\downloads\\travel\\travel\\ui\\views\\home\\agencies.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|solutionrelative:ui\\views\\home\\agencies.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|c:\\users\\owner\\downloads\\travel\\travel\\ui\\views\\home\\aboutus.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|solutionrelative:ui\\views\\home\\aboutus.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|c:\\users\\owner\\downloads\\travel\\travel\\ui\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|solutionrelative:ui\\views\\account\\register.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|c:\\users\\owner\\downloads\\travel\\travel\\ui\\views\\account\\loginwith2fa.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|solutionrelative:ui\\views\\account\\loginwith2fa.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|c:\\users\\owner\\downloads\\travel\\travel\\ui\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|solutionrelative:ui\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|c:\\users\\owner\\downloads\\travel\\travel\\domain\\services\\uiservices\\routeservice\\routeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|solutionrelative:domain\\services\\uiservices\\routeservice\\routeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|c:\\users\\owner\\downloads\\travel\\travel\\domain\\services\\uiservices\\homeservice\\ihomeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|solutionrelative:domain\\services\\uiservices\\homeservice\\ihomeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|c:\\users\\owner\\downloads\\travel\\travel\\domain\\services\\uiservices\\homeservice\\homeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|solutionrelative:domain\\services\\uiservices\\homeservice\\homeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|c:\\users\\owner\\downloads\\travel\\travel\\domain\\services\\uiservices\\accountservice\\accountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|solutionrelative:domain\\services\\uiservices\\accountservice\\accountservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|c:\\users\\owner\\downloads\\travel\\travel\\domain\\services\\adminservices\\tripsservice\\itripsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|solutionrelative:domain\\services\\adminservices\\tripsservice\\itripsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|c:\\users\\owner\\downloads\\travel\\travel\\domain\\services\\adminservices\\tripsservice\\tripsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|solutionrelative:domain\\services\\adminservices\\tripsservice\\tripsservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|c:\\users\\owner\\downloads\\travel\\travel\\domain\\services\\adminservices\\routeservice\\irouteservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|solutionrelative:domain\\services\\adminservices\\routeservice\\irouteservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|c:\\users\\owner\\downloads\\travel\\travel\\domain\\services\\adminservices\\routeservice\\routeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|solutionrelative:domain\\services\\adminservices\\routeservice\\routeservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|c:\\users\\owner\\downloads\\travel\\travel\\domain\\services\\adminservices\\agencyservice\\iagencyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|solutionrelative:domain\\services\\adminservices\\agencyservice\\iagencyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|c:\\users\\owner\\downloads\\travel\\travel\\domain\\services\\adminservices\\agencyservice\\agencyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|solutionrelative:domain\\services\\adminservices\\agencyservice\\agencyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|c:\\users\\owner\\downloads\\travel\\travel\\ui\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|solutionrelative:ui\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|c:\\users\\owner\\downloads\\travel\\travel\\ui\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|solutionrelative:ui\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{216A49E9-DB39-4BAC-BC18-FC6C5A4634E6}|Admin\\Admin.csproj|c:\\users\\owner\\downloads\\travel\\travel\\admin\\controllers\\tripscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{216A49E9-DB39-4BAC-BC18-FC6C5A4634E6}|Admin\\Admin.csproj|solutionrelative:admin\\controllers\\tripscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{216A49E9-DB39-4BAC-BC18-FC6C5A4634E6}|Admin\\Admin.csproj|c:\\users\\owner\\downloads\\travel\\travel\\admin\\controllers\\routecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{216A49E9-DB39-4BAC-BC18-FC6C5A4634E6}|Admin\\Admin.csproj|solutionrelative:admin\\controllers\\routecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{216A49E9-DB39-4BAC-BC18-FC6C5A4634E6}|Admin\\Admin.csproj|c:\\users\\owner\\downloads\\travel\\travel\\admin\\controllers\\agencycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{216A49E9-DB39-4BAC-BC18-FC6C5A4634E6}|Admin\\Admin.csproj|solutionrelative:admin\\controllers\\agencycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{216A49E9-DB39-4BAC-BC18-FC6C5A4634E6}|Admin\\Admin.csproj|c:\\users\\owner\\downloads\\travel\\travel\\admin\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{216A49E9-DB39-4BAC-BC18-FC6C5A4634E6}|Admin\\Admin.csproj|solutionrelative:admin\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|c:\\users\\owner\\downloads\\travel\\travel\\domain\\vodcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|solutionrelative:domain\\vodcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|c:\\users\\owner\\downloads\\travel\\travel\\domain\\migrations\\20260107172532_aaa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|solutionrelative:domain\\migrations\\20260107172532_aaa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|c:\\users\\owner\\downloads\\travel\\travel\\domain\\migrations\\vodcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|solutionrelative:domain\\migrations\\vodcontextmodelsnapshot.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|c:\\users\\owner\\downloads\\travel\\travel\\domain\\entities\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|solutionrelative:domain\\entities\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|c:\\users\\owner\\downloads\\travel\\travel\\domain\\entities\\trips.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|solutionrelative:domain\\entities\\trips.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|c:\\users\\owner\\downloads\\travel\\travel\\domain\\entities\\tripreservation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|solutionrelative:domain\\entities\\tripreservation.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|c:\\users\\owner\\downloads\\travel\\travel\\domain\\entities\\route.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|solutionrelative:domain\\entities\\route.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|c:\\users\\owner\\downloads\\travel\\travel\\domain\\entities\\auditentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|solutionrelative:domain\\entities\\auditentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|c:\\users\\owner\\downloads\\travel\\travel\\domain\\entities\\agency.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|solutionrelative:domain\\entities\\agency.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|c:\\users\\owner\\downloads\\travel\\travel\\ui\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|solutionrelative:ui\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BDF30B8D-4A7B-4DC2-A95C-EB3CB2FADE32}|Agency\\Agency.csproj|c:\\users\\owner\\downloads\\travel\\travel\\agency\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{BDF30B8D-4A7B-4DC2-A95C-EB3CB2FADE32}|Agency\\Agency.csproj|solutionrelative:agency\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BDF30B8D-4A7B-4DC2-A95C-EB3CB2FADE32}|Agency\\Agency.csproj|c:\\users\\owner\\downloads\\travel\\travel\\agency\\agency.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|",
+      "RelativeMoniker": "D:0:0:{BDF30B8D-4A7B-4DC2-A95C-EB3CB2FADE32}|Agency\\Agency.csproj|solutionrelative:agency\\agency.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{216A49E9-DB39-4BAC-BC18-FC6C5A4634E6}|Admin\\Admin.csproj|c:\\users\\owner\\downloads\\travel\\travel\\admin\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{216A49E9-DB39-4BAC-BC18-FC6C5A4634E6}|Admin\\Admin.csproj|solutionrelative:admin\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{216A49E9-DB39-4BAC-BC18-FC6C5A4634E6}|Admin\\Admin.csproj|c:\\users\\owner\\downloads\\travel\\travel\\admin\\admin.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{216A49E9-DB39-4BAC-BC18-FC6C5A4634E6}|Admin\\Admin.csproj|solutionrelative:admin\\admin.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|c:\\users\\owner\\downloads\\travel\\travel\\domain\\migrations\\20251121152223_newimage2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|solutionrelative:domain\\migrations\\20251121152223_newimage2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|c:\\users\\owner\\downloads\\travel\\travel\\ui\\ui.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|solutionrelative:ui\\ui.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|c:\\users\\owner\\downloads\\travel\\travel\\domain\\services\\agencyservices\\agencyservice\\agencyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|solutionrelative:domain\\services\\agencyservices\\agencyservice\\agencyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|c:\\users\\owner\\downloads\\travel\\travel\\domain\\services\\uiservices\\agencyservices\\agencyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|solutionrelative:domain\\services\\uiservices\\agencyservices\\agencyservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|c:\\users\\owner\\downloads\\travel\\travel\\ui\\models\\loginwith2faviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|solutionrelative:ui\\models\\loginwith2faviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|c:\\users\\owner\\downloads\\travel\\travel\\ui\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|solutionrelative:ui\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|c:\\users\\owner\\downloads\\travel\\travel\\domain\\dto\\uidtos\\agencydto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|solutionrelative:domain\\dto\\uidtos\\agencydto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|c:\\users\\owner\\downloads\\travel\\travel\\ui\\views\\home\\faq.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|solutionrelative:ui\\views\\home\\faq.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|c:\\users\\owner\\downloads\\travel\\travel\\ui\\views\\home\\errorpage.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|solutionrelative:ui\\views\\home\\errorpage.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|c:\\users\\owner\\downloads\\travel\\travel\\ui\\views\\home\\contactus.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|solutionrelative:ui\\views\\home\\contactus.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|c:\\users\\owner\\downloads\\travel\\travel\\ui\\views\\home\\agencydetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3E861912-6E71-4CC4-933B-7C572F1D64F8}|UI\\UI.csproj|solutionrelative:ui\\views\\home\\agencydetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|c:\\users\\owner\\downloads\\travel\\travel\\domain\\migrations\\20260107172647_aa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{48B6A885-C618-4774-A78C-50CC16B2725B}|Domain\\Domain.csproj|solutionrelative:domain\\migrations\\20260107172647_aa.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cf577b8c-4134-11d2-83e5-00c04f9902c1}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Admin\\Views\\Route\\Index.cshtml",
+              "RelativeDocumentMoniker": "Admin\\Views\\Route\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Admin\\Views\\Route\\Index.cshtml",
+              "RelativeToolTip": "Admin\\Views\\Route\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-12T07:34:08.804Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Admin\\Views\\Trips\\Create.cshtml",
+              "RelativeDocumentMoniker": "Admin\\Views\\Trips\\Create.cshtml",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Admin\\Views\\Trips\\Create.cshtml",
+              "RelativeToolTip": "Admin\\Views\\Trips\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-12T07:36:52.624Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Admin\\Views\\Trips\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Admin\\Views\\Trips\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Admin\\Views\\Trips\\Edit.cshtml",
+              "RelativeToolTip": "Admin\\Views\\Trips\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-12T07:34:36.261Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Admin\\Views\\Trips\\Index.cshtml",
+              "RelativeDocumentMoniker": "Admin\\Views\\Trips\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Admin\\Views\\Trips\\Index.cshtml",
+              "RelativeToolTip": "Admin\\Views\\Trips\\Index.cshtml",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-12T07:34:11.958Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Admin\\Views\\Agency\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Admin\\Views\\Agency\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Admin\\Views\\Agency\\Edit.cshtml",
+              "RelativeToolTip": "Admin\\Views\\Agency\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC4AAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-12T07:33:45.89Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Admin\\Views\\Agency\\Create.cshtml",
+              "RelativeDocumentMoniker": "Admin\\Views\\Agency\\Create.cshtml",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Admin\\Views\\Agency\\Create.cshtml",
+              "RelativeToolTip": "Admin\\Views\\Agency\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-12T07:33:34.659Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Admin\\Views\\Agency\\Index.cshtml",
+              "RelativeDocumentMoniker": "Admin\\Views\\Agency\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Admin\\Views\\Agency\\Index.cshtml",
+              "RelativeToolTip": "Admin\\Views\\Agency\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-12T07:33:23.273Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Routes.cshtml",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Views\\Home\\Routes.cshtml",
+              "RelativeDocumentMoniker": "UI\\Views\\Home\\Routes.cshtml",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Views\\Home\\Routes.cshtml",
+              "RelativeToolTip": "UI\\Views\\Home\\Routes.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADAAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-12T07:32:55.049Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Register.cshtml",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Views\\Account\\Register.cshtml",
+              "RelativeDocumentMoniker": "UI\\Views\\Account\\Register.cshtml",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Views\\Account\\Register.cshtml",
+              "RelativeToolTip": "UI\\Views\\Account\\Register.cshtml",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-12T07:30:52.175Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "UI\\Views\\Account\\Login.cshtml",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "UI\\Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-12T07:30:09.033Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "RouteService.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Services\\UIServices\\RouteService\\RouteService.cs",
+              "RelativeDocumentMoniker": "Domain\\Services\\UIServices\\RouteService\\RouteService.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Services\\UIServices\\RouteService\\RouteService.cs",
+              "RelativeToolTip": "Domain\\Services\\UIServices\\RouteService\\RouteService.cs",
+              "ViewState": "AgIAAE0AAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T07:29:29.037Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "AboutUs.cshtml",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Views\\Home\\AboutUs.cshtml",
+              "RelativeDocumentMoniker": "UI\\Views\\Home\\AboutUs.cshtml",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Views\\Home\\AboutUs.cshtml",
+              "RelativeToolTip": "UI\\Views\\Home\\AboutUs.cshtml",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-07T16:04:24.428Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Agencies.cshtml",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Views\\Home\\Agencies.cshtml",
+              "RelativeDocumentMoniker": "UI\\Views\\Home\\Agencies.cshtml",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Views\\Home\\Agencies.cshtml",
+              "RelativeToolTip": "UI\\Views\\Home\\Agencies.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-07T16:04:34.718Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Booking.cshtml",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Views\\Home\\Booking.cshtml",
+              "RelativeDocumentMoniker": "UI\\Views\\Home\\Booking.cshtml",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Views\\Home\\Booking.cshtml",
+              "RelativeToolTip": "UI\\Views\\Home\\Booking.cshtml",
+              "ViewState": "AgIAAFcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-07T16:04:55.679Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Admin\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "Admin\\Views\\Account\\Login.cshtml",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Admin\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "Admin\\Views\\Account\\Login.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-12T07:14:27.516Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "IHomeService.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Services\\UIServices\\HomeService\\IHomeService.cs",
+              "RelativeDocumentMoniker": "Domain\\Services\\UIServices\\HomeService\\IHomeService.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Services\\UIServices\\HomeService\\IHomeService.cs",
+              "RelativeToolTip": "Domain\\Services\\UIServices\\HomeService\\IHomeService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T07:29:26.507Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "UI\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "UI\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAE4AAAAAAAAAAAAAAE0AAAAoAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-07T16:01:29.126Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "HomeService.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Services\\UIServices\\HomeService\\HomeService.cs",
+              "RelativeDocumentMoniker": "Domain\\Services\\UIServices\\HomeService\\HomeService.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Services\\UIServices\\HomeService\\HomeService.cs",
+              "RelativeToolTip": "Domain\\Services\\UIServices\\HomeService\\HomeService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T07:29:20.197Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "ITripsService.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Services\\AdminServices\\TripsService\\ITripsService.cs",
+              "RelativeDocumentMoniker": "Domain\\Services\\AdminServices\\TripsService\\ITripsService.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Services\\AdminServices\\TripsService\\ITripsService.cs",
+              "RelativeToolTip": "Domain\\Services\\AdminServices\\TripsService\\ITripsService.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAzwA4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T07:28:31.333Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "TripsService.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Services\\AdminServices\\TripsService\\TripsService.cs",
+              "RelativeDocumentMoniker": "Domain\\Services\\AdminServices\\TripsService\\TripsService.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Services\\AdminServices\\TripsService\\TripsService.cs",
+              "RelativeToolTip": "Domain\\Services\\AdminServices\\TripsService\\TripsService.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAxwAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T07:28:07.099Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "LoginWith2fa.cshtml",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Views\\Account\\LoginWith2fa.cshtml",
+              "RelativeDocumentMoniker": "UI\\Views\\Account\\LoginWith2fa.cshtml",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Views\\Account\\LoginWith2fa.cshtml",
+              "RelativeToolTip": "UI\\Views\\Account\\LoginWith2fa.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-07T17:07:01.915Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "IRouteService.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Services\\AdminServices\\RouteService\\IRouteService.cs",
+              "RelativeDocumentMoniker": "Domain\\Services\\AdminServices\\RouteService\\IRouteService.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Services\\AdminServices\\RouteService\\IRouteService.cs",
+              "RelativeToolTip": "Domain\\Services\\AdminServices\\RouteService\\IRouteService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T07:26:12.405Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "RouteService.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Services\\AdminServices\\RouteService\\RouteService.cs",
+              "RelativeDocumentMoniker": "Domain\\Services\\AdminServices\\RouteService\\RouteService.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Services\\AdminServices\\RouteService\\RouteService.cs",
+              "RelativeToolTip": "Domain\\Services\\AdminServices\\RouteService\\RouteService.cs",
+              "ViewState": "AgIAAEkAAAAAAAAAAAAkwEEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T07:26:14.841Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "TripsController.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Admin\\Controllers\\TripsController.cs",
+              "RelativeDocumentMoniker": "Admin\\Controllers\\TripsController.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Admin\\Controllers\\TripsController.cs",
+              "RelativeToolTip": "Admin\\Controllers\\TripsController.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T07:21:15.502Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "UI\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "UI\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAJcAAAAAAAAAAAAcwCgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-07T16:00:09.738Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "AccountService.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Services\\UIServices\\AccountService\\AccountService.cs",
+              "RelativeDocumentMoniker": "Domain\\Services\\UIServices\\AccountService\\AccountService.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Services\\UIServices\\AccountService\\AccountService.cs",
+              "RelativeToolTip": "Domain\\Services\\UIServices\\AccountService\\AccountService.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAYwAAAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-07T15:57:45.893Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "AgencyController.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Admin\\Controllers\\AgencyController.cs",
+              "RelativeDocumentMoniker": "Admin\\Controllers\\AgencyController.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Admin\\Controllers\\AgencyController.cs",
+              "RelativeToolTip": "Admin\\Controllers\\AgencyController.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAAgwEgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-07T16:12:19.574Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "UI\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "UI\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAALEAAAAAAAAAAAAIwNoAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-07T15:57:25.221Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "AgencyService.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Services\\AdminServices\\AgencyService\\AgencyService.cs",
+              "RelativeDocumentMoniker": "Domain\\Services\\AdminServices\\AgencyService\\AgencyService.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Services\\AdminServices\\AgencyService\\AgencyService.cs",
+              "RelativeToolTip": "Domain\\Services\\AdminServices\\AgencyService\\AgencyService.cs",
+              "ViewState": "AgIAAFsAAAAAAAAAAAAkwEYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-07T16:12:43.973Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "IAgencyService.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Services\\AdminServices\\AgencyService\\IAgencyService.cs",
+              "RelativeDocumentMoniker": "Domain\\Services\\AdminServices\\AgencyService\\IAgencyService.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Services\\AdminServices\\AgencyService\\IAgencyService.cs",
+              "RelativeToolTip": "Domain\\Services\\AdminServices\\AgencyService\\IAgencyService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-07T16:21:26.7Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Admin\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "Admin\\Controllers\\AccountController.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Admin\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "Admin\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAACoAAAAAAAAAAAAYwBUAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-07T16:07:10.532Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "VODContext.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\VODContext.cs",
+              "RelativeDocumentMoniker": "Domain\\VODContext.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\VODContext.cs",
+              "RelativeToolTip": "Domain\\VODContext.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAADMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-07T16:40:19.701Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "20260107172532_aaa.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Migrations\\20260107172532_aaa.cs",
+              "RelativeDocumentMoniker": "Domain\\Migrations\\20260107172532_aaa.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Migrations\\20260107172532_aaa.cs",
+              "RelativeToolTip": "Domain\\Migrations\\20260107172532_aaa.cs",
+              "ViewState": "AgIAACUAAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-07T17:25:32.494Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "VODContextModelSnapshot.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Migrations\\VODContextModelSnapshot.cs",
+              "RelativeDocumentMoniker": "Domain\\Migrations\\VODContextModelSnapshot.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Migrations\\VODContextModelSnapshot.cs",
+              "RelativeToolTip": "Domain\\Migrations\\VODContextModelSnapshot.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T07:17:44.75Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "RouteController.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Admin\\Controllers\\RouteController.cs",
+              "RelativeDocumentMoniker": "Admin\\Controllers\\RouteController.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Admin\\Controllers\\RouteController.cs",
+              "RelativeToolTip": "Admin\\Controllers\\RouteController.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAADwAAAAzAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-07T16:14:34.921Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "Trips.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Entities\\Trips.cs",
+              "RelativeDocumentMoniker": "Domain\\Entities\\Trips.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Entities\\Trips.cs",
+              "RelativeToolTip": "Domain\\Entities\\Trips.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T07:16:27.009Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "TripReservation.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Entities\\TripReservation.cs",
+              "RelativeDocumentMoniker": "Domain\\Entities\\TripReservation.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Entities\\TripReservation.cs",
+              "RelativeToolTip": "Domain\\Entities\\TripReservation.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T07:15:50.422Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "Route.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Entities\\Route.cs",
+              "RelativeDocumentMoniker": "Domain\\Entities\\Route.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Entities\\Route.cs",
+              "RelativeToolTip": "Domain\\Entities\\Route.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-12T07:15:21.379Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "UI\\Properties\\launchSettings.json",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Properties\\launchSettings.json",
+              "RelativeToolTip": "UI\\Properties\\launchSettings.json",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAACAAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-07T19:54:25.154Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "Admin.csproj",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Admin\\Admin.csproj",
+              "RelativeDocumentMoniker": "Admin\\Admin.csproj",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Admin\\Admin.csproj",
+              "RelativeToolTip": "Admin\\Admin.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-01-07T19:53:20.37Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "User.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Entities\\User.cs",
+              "RelativeDocumentMoniker": "Domain\\Entities\\User.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Entities\\User.cs",
+              "RelativeToolTip": "Domain\\Entities\\User.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwBIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-07T16:39:34.305Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Admin\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "Admin\\Properties\\launchSettings.json",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Admin\\Properties\\launchSettings.json",
+              "RelativeToolTip": "Admin\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAAB4AAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-07T19:53:24.393Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "Agency.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Entities\\Agency.cs",
+              "RelativeDocumentMoniker": "Domain\\Entities\\Agency.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Entities\\Agency.cs",
+              "RelativeToolTip": "Domain\\Entities\\Agency.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-07T16:32:42.073Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "AuditEntity.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Entities\\AuditEntity.cs",
+              "RelativeDocumentMoniker": "Domain\\Entities\\AuditEntity.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Entities\\AuditEntity.cs",
+              "RelativeToolTip": "Domain\\Entities\\AuditEntity.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-07T16:47:24.109Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "Agency",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Agency\\Agency.csproj",
+              "RelativeDocumentMoniker": "Agency\\Agency.csproj",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Agency\\Agency.csproj",
+              "RelativeToolTip": "Agency\\Agency.csproj",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-01-07T19:53:56.052Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Agency\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "Agency\\Properties\\launchSettings.json",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Agency\\Properties\\launchSettings.json",
+              "RelativeToolTip": "Agency\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAABgAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-07T19:53:58.905Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 57,
+              "Title": "20260107172647_aa.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Migrations\\20260107172647_aa.cs",
+              "RelativeDocumentMoniker": "Domain\\Migrations\\20260107172647_aa.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Migrations\\20260107172647_aa.cs",
+              "RelativeToolTip": "Domain\\Migrations\\20260107172647_aa.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-07T17:26:47.577Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "20251121152223_newimage2.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Migrations\\20251121152223_newimage2.cs",
+              "RelativeDocumentMoniker": "Domain\\Migrations\\20251121152223_newimage2.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Migrations\\20251121152223_newimage2.cs",
+              "RelativeToolTip": "Domain\\Migrations\\20251121152223_newimage2.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAABVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-07T17:23:37.696Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "AgencyService.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Services\\UIServices\\AgencyServices\\AgencyService.cs",
+              "RelativeDocumentMoniker": "Domain\\Services\\UIServices\\AgencyServices\\AgencyService.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Services\\UIServices\\AgencyServices\\AgencyService.cs",
+              "RelativeToolTip": "Domain\\Services\\UIServices\\AgencyServices\\AgencyService.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAYwA4AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-07T17:12:13.161Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "AgencyService.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Services\\AgencyServices\\AgencyService\\AgencyService.cs",
+              "RelativeDocumentMoniker": "Domain\\Services\\AgencyServices\\AgencyService\\AgencyService.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\Services\\AgencyServices\\AgencyService\\AgencyService.cs",
+              "RelativeToolTip": "Domain\\Services\\AgencyServices\\AgencyService\\AgencyService.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-07T17:12:57.005Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "UI.csproj",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\UI.csproj",
+              "RelativeDocumentMoniker": "UI\\UI.csproj",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\UI.csproj",
+              "RelativeToolTip": "UI\\UI.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-01-07T17:21:52.025Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "LoginWith2faViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Models\\LoginWith2faViewModel.cs",
+              "RelativeDocumentMoniker": "UI\\Models\\LoginWith2faViewModel.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Models\\LoginWith2faViewModel.cs",
+              "RelativeToolTip": "UI\\Models\\LoginWith2faViewModel.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAkwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-07T17:05:48.739Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\appsettings.json",
+              "RelativeDocumentMoniker": "UI\\appsettings.json",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\appsettings.json",
+              "RelativeToolTip": "UI\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-07T16:51:44.343Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 52,
+              "Title": "AgencyDto.cs",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\DTO\\UIDtos\\AgencyDto.cs",
+              "RelativeDocumentMoniker": "Domain\\DTO\\UIDtos\\AgencyDto.cs",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\Domain\\DTO\\UIDtos\\AgencyDto.cs",
+              "RelativeToolTip": "Domain\\DTO\\UIDtos\\AgencyDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-07T16:32:38.445Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 53,
+              "Title": "FAQ.cshtml",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Views\\Home\\FAQ.cshtml",
+              "RelativeDocumentMoniker": "UI\\Views\\Home\\FAQ.cshtml",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Views\\Home\\FAQ.cshtml",
+              "RelativeToolTip": "UI\\Views\\Home\\FAQ.cshtml",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-07T16:06:40.987Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 54,
+              "Title": "ErrorPage.cshtml",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Views\\Home\\ErrorPage.cshtml",
+              "RelativeDocumentMoniker": "UI\\Views\\Home\\ErrorPage.cshtml",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Views\\Home\\ErrorPage.cshtml",
+              "RelativeToolTip": "UI\\Views\\Home\\ErrorPage.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-07T16:06:40.03Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 55,
+              "Title": "ContactUs.cshtml",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Views\\Home\\ContactUs.cshtml",
+              "RelativeDocumentMoniker": "UI\\Views\\Home\\ContactUs.cshtml",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Views\\Home\\ContactUs.cshtml",
+              "RelativeToolTip": "UI\\Views\\Home\\ContactUs.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-07T16:06:31.173Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 56,
+              "Title": "AgencyDetails.cshtml",
+              "DocumentMoniker": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Views\\Home\\AgencyDetails.cshtml",
+              "RelativeDocumentMoniker": "UI\\Views\\Home\\AgencyDetails.cshtml",
+              "ToolTip": "C:\\Users\\Owner\\Downloads\\Travel\\Travel\\UI\\Views\\Home\\AgencyDetails.cshtml",
+              "RelativeToolTip": "UI\\Views\\Home\\AgencyDetails.cshtml",
+              "ViewState": "AgIAAKgAAAAAAAAAAAAAAKQAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-07T16:04:50.213Z"
+            }
+          ]
+        },
+        {
+          "DockedWidth": 225,
+          "SelectedChildIndex": -1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

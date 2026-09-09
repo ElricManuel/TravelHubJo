@@ -1,0 +1,312 @@
+﻿@using Domain.DTO.UIDtos
+@using System.Globalization
+@model TripsDto
+@{
+    ViewData["Title"] = "Booking";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    // Calculate available seats
+    int reservedCount = Model.Reservations?.Count ?? 0;
+    int availableSeats = Math.Max(Model.NoOfSeats - reservedCount, 0);
+
+    // --- THIS IS THE MODIFIED LINE ---
+    // It now uses the Price from your Dto.
+    // Using InvariantCulture ensures JavaScript gets "20.00" (with a dot)
+    var basePrice = Model.Price.ToString("F2", CultureInfo.InvariantCulture);
+}
+
+<main class="main">
+
+    <div class="page-title dark-background" data-aos="fade" style="background-image: url(~/assets/img/travel/showcase-8.webp);">
+        <div class="container position-relative">
+            <h1>Booking: @Model.RouteName</h1>
+            <p>Please fill out your details to complete the booking.</p>
+            <nav class="breadcrumbs">
+                <ol>
+                    <li><a asp-action="Index">Home</a></li>
+                    <li class="current">Booking</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+    <section id="travel-booking" class="travel-booking section">
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="booking-form-container">
+                        <div class="booking-progress nav nav-tabs" data-aos="fade-up" data-aos-delay="200">
+                            <button class="step nav-link active" data-bs-toggle="tab" data-bs-target="#travel-booking-step-1" aria-current="page">
+                                <span class="step-number">1</span>
+                                <span class="step-title">Tour &amp; Details</span>
+                            </button>
+                            <button class="step nav-link" data-bs-toggle="tab" data-bs-target="#travel-booking-step-2">
+                                <span class="step-number">2</span>
+                                <span class="step-title">Payment</span>
+                            </button>
+                        </div>
+
+                        <form method="post" class="booking-form" data-aos="fade-up" data-aos-delay="300" id="booking-form" data-base-price="@basePrice" data-available-seats="@availableSeats">
+
+                            @Html.AntiForgeryToken()
+
+                            <input type="hidden" name="TripId" value="@Model.Id" />
+
+                            <div class="tab-content" id="bookingTabContent">
+
+                                <div class="form-step tab-pane fade show active" id="travel-booking-step-1" role="tabpanel">
+                                    <h4>Select Travelers & Details</h4>
+                                    <div class="row gy-4">
+                                        <div class="col-md-12">
+                                            <label for="tour-select">Tour Package</label>
+                                            <input type="text" id="tour-select" class="form-control" value="@Model.RouteName" readonly>
+                                        </div>
+
+                                        <div class="col-md-12">
+                                            <label>Trip Details</label>
+                                            <textarea class="form-control" rows="3" readonly>@Model.Details</textarea>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label for="adults">Adults</label>
+                                            <select name="adults" id="adults" class="form-select" required="">
+                                                <option value="1">1 Adult</option>
+                                                <option value="2">2 Adults</option>
+                                                <option value="3">3 Adults</option>
+                                                <option value="4">4 Adults</option>
+                                            </select>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <label for="children">Children (2-12)</label>
+                                            <select name="children" id="children" class="form-select">
+                                                <option value="0">0 Children</option>
+                                                <option value="1">1 Child</option>
+                                                <option value="2">2 Children</option>
+                                                <option value="3">3 Children</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div id="seat-error-message" class="text-danger fw-bold mt-3" style="display: none;"></div>
+
+                                    <div class="form-navigation mt-4 text-end">
+                                        <button type="button" class="btn btn-book next-step-btn" data-target-tab="#travel-booking-step-2">Next: Payment</button>
+                                    </div>
+
+                                </div>
+                                <div class="form-step tab-pane fade" id="travel-booking-step-2" role="tabpanel">
+                                    <h4>Payment Information</h4>
+
+                                    <div class="payment-methods">
+                                        <div class="method-selector">
+                                            <input type="radio" name="payment_method" id="cash-delivery" value="cash" checked="">
+                                            <label for="cash-delivery"><i class="bi bi-wallet"></i> Cash on Delivery</label>
+                                        </div>
+                                        <div class="method-selector">
+                                            <input type="radio" name="payment_method" id="credit-card" value="credit">
+                                            <label for="credit-card"><i class="bi bi-credit-card"></i> Credit Card (Coming Soon)</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="payment-details mt-4" id="credit-card-details" style="display: none;">
+                                        <div class="alert alert-info">This payment method is not yet available.</div>
+                                        <div class="row gy-3">
+                                            <div class="col-12">
+                                                <label for="card-name">Cardholder Name</label>
+                                                <input type="text" name="card_name" id="card-name" class="form-control" disabled>
+                                            </div>
+                                            <div class="col-md-8">
+                                                <label for="card-number">Card Number</label>
+                                                <input type="text" name="card_number" id="card-number" class="form-control" placeholder="1234 5678 9012 3456" disabled>
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label for="card-cvv">CVV</label>
+                                                <input type="text" name="card_cvv" id="card-cvv" class="form-control" placeholder="123" disabled>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="terms-agreement mt-4">
+                                        <div class="form-check">
+                                            <input type="checkbox" name="terms_agreement" id="terms-agreement" class="form-check-input" required="">
+                                            <label for="terms-agreement" class="form-check-label">
+                                                I agree to the <a href="#">Terms &amp; Conditions</a>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-navigation mt-4">
+                                        <button type="button" class="btn btn-book" id="btn-complete-booking">Complete Booking</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="booking-summary" data-aos="fade-up" data-aos-delay="400">
+                        <div class="summary-header">
+                            <h4>Booking Summary</h4>
+                        </div>
+
+                        <div class="selected-tour">
+                            <img src="@Model.AgencyImageBase64" alt="@Model.RouteName" class="img-fluid">
+                            <div class="tour-info">
+                                <h5>@Model.RouteName</h5>
+                                <p><i class="bi bi-people"></i> @Model.NoOfSeats Total Seats</p>
+                                <p><i class="bi bi-person-check"></i> <span id="summary-available-seats">@availableSeats</span> Seats Available</p>
+                                <p><i class="bi bi-building"></i> @Model.AgencyName</p>
+                            </div>
+                        </div>
+
+                        <div class="booking-details">
+                            <div class="detail-item">
+                                <span class="label">Departure:</span>
+                                <span class="value">@Model.Date.ToString("d")</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="label">Travelers:</span>
+                                <span class="value" id="summary-travelers">1 Adult</span>
+                            </div>
+                        </div>
+
+                        <div class="price-breakdown">
+                            <div class="price-item">
+                                <span class="description" id="summary-price-label">Base Price (1 Adult)</span>
+                                <span class="amount" id="summary-base-price">$@basePrice</span>
+                            </div>
+                            <div class="price-item tax-item">
+                                <span class="description">Taxes &amp; Fees</span>
+                                <span class="amount" id="summary-tax">$0.00</span>
+                            </div>
+                            <div class="price-total">
+                                <span class="description">Total Amount</span>
+                                <span class="amount" id="summary-total-price">$@basePrice</span>
+                            </div>
+                        </div>
+
+                        <div class="help-section">
+                            <h5>Need Help?</h5>
+                            <p>Contact the agency directly:</p>
+                            <div class="contact-info">
+                                <p><i class="bi bi-telephone"></i> @Model.Agencynumber</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+</main>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+
+            // --- Function to update the summary sidebar ---
+            function updateBookingSummary() {
+                var basePrice = parseFloat($('#booking-form').data('base-price'));
+                var availableSeats = parseInt($('#booking-form').data('available-seats'));
+                var adults = parseInt($('#adults').val());
+                var children = parseInt($('#children').val());
+                var totalSeatsSelected = adults + children; // Assuming children also take a seat
+
+                // 1. Update Traveler String
+                var travelerString = adults + " Adult" + (adults > 1 ? "s" : "");
+                if (children > 0) {
+                    travelerString += ", " + children + " Child" + (children > 1 ? "ren" : "");
+                }
+                $('#summary-travelers').text(travelerString);
+
+                // 2. Update Price Calculation
+                // Price is based on adults only, as per our previous logic
+                var subTotal = basePrice * adults;
+                var tax = subTotal * 0.05; // Example: 5% tax.
+                var finalTotal = subTotal + tax;
+
+                $('#summary-price-label').text("Base Price (" + adults + " Adult" + (adults > 1 ? "s" : "") + ")");
+                $('#summary-base-price').text("$" + subTotal.toFixed(2));
+                $('#summary-tax').text("$" + tax.toFixed(2));
+                $('#summary-total-price').text("$" + finalTotal.toFixed(2));
+
+                // 3. Client-side validation check
+                if (totalSeatsSelected > availableSeats) {
+                    $('#seat-error-message').text('Not enough seats available for ' + totalSeatsSelected + ' travelers.').show();
+                    $('.next-step-btn').prop('disabled', true);
+                    $('#btn-complete-booking').prop('disabled', true);
+                } else {
+                    $('#seat-error-message').hide();
+                    $('.next-step-btn').prop('disabled', false);
+
+                    if ($('input[name="payment_method"]:checked').val() !== 'credit') {
+                        $('#btn-complete-booking').prop('disabled', false);
+                    }
+                }
+            }
+
+            // --- Call update function when form fields change ---
+            $('#adults, #children').on('change', function() {
+                updateBookingSummary();
+            });
+
+            // --- Call function once on page load to set initial values ---
+            updateBookingSummary();
+
+
+            // Handle "Next" button click to switch tabs
+            $('.next-step-btn').on('click', function() {
+                var targetTab = $(this).data('target-tab');
+                new bootstrap.Tab(document.querySelector('button[data-bs-target="' + targetTab + '"]')).show();
+            });
+
+            // Handle Payment Method changes
+            $('input[name="payment_method"]').on('change', function() {
+                var selectedMethod = $(this).val();
+
+                if (selectedMethod === 'credit') {
+                    $('#credit-card-details').slideDown();
+                    $('#btn-complete-booking').prop('disabled', true);
+                } else {
+                    $('#credit-card-details').slideUp();
+                    // Re-run validation logic to see if button should be enabled
+                    updateBookingSummary();
+                }
+            });
+
+            // AJAX call for the booking button
+            $('#btn-complete-booking').on('click', function () {
+                var form = $('#booking-form');
+
+                if (!$('#terms-agreement').is(':checked')) {
+                    alert('You must agree to the Terms & Conditions to proceed.');
+                    return;
+                }
+
+                var formData = form.serialize();
+
+                $.ajax({
+                    url: '@Url.Action("Booking", "Home")',
+                    type: 'POST',
+                    data: formData,
+                    success: function (response) {
+                        if (response.status) {
+                            alert(response.message);
+                            window.location.href = '@Url.Action("Index", "Home")';
+                        } else {
+                            alert(response.message || 'An error occurred.');
+                        }
+                    },
+                    error: function () {
+                        alert('Server error while booking the trip.');
+                    }
+                });
+            });
+
+        });
+    </script>
+}

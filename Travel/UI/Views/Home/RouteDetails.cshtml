@@ -1,0 +1,132 @@
+﻿@using Domain.DTO.UIDtos
+@model List<TripsDto>
+@{
+    // We get the Route DTO from the ViewBag
+    var route = ViewBag.Route as RouteDto;
+    var routeName = route?.Name ?? "Route Details";
+    var routeImage = string.IsNullOrEmpty(route?.ImageBase64) ? "http://googleusercontent.com/images.google.com/0" : route.ImageBase64;
+
+    ViewData["Title"] = routeName;
+}
+
+<main class="main">
+
+    <div class="page-title dark-background" data-aos="fade" style="background-image: url(@routeImage);">
+        <div class="container position-relative">
+            <h1>@routeName</h1>
+            <nav class="breadcrumbs">
+                <ol>
+                    <li><a asp-action="Index">Home</a></li>
+                    <li><a asp-action="Routes">Routes</a></li>
+                    <li class="current">@routeName</li>
+                </ol>
+            </nav>
+        </div>
+    </div><section id="featured-tours" class="featured-tours section">
+
+        <div class="container section-title" data-aos="fade-up">
+            <h2>Available Trips for this Route</h2>
+            <div><span>Check Our</span> <span class="description-title">Available Trips</span></div>
+        </div>
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+            <div class="row gy-4">
+
+                @if (!Model.Any())
+                {
+                    <div class="col-12 text-center">
+                        <p>There are no trips available for this route at the moment. Please check back later.</p>
+                    </div>
+                }
+
+                @foreach (var item in Model)
+                {
+                    <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                        <div class="tour-card">
+                            <div class="tour-image">
+                                <img src="@item.AgencyImageBase64" alt="@item.RouteName" class="img-fluid" loading="lazy">
+                            </div>
+                            <div class="tour-content">
+                                <h4>@item.AgencyName</h4>
+                                <div class="tour-meta">
+                                    <span class="group-size"><i class="bi bi-people"></i> Max @item.NoOfSeats Seats</span>
+                                    <span class="duration ms-2"><i class="bi bi-calendar-event"></i> @item.Date.ToString("d")</span>
+                                </div>
+                                <p>@item.Details</p>
+                                <div class="tour-highlights">
+                                    <span><i class="bi bi-tag"></i> $@item.Price.ToString("F2") per person</span>
+                                </div>
+
+                                <div class="tour-action">
+                                    @{
+                                        var userId = ViewBag.UserId as string;
+                                        bool isUserBooked = item.Reservations.Any(r => r.UserId == userId);
+                                        int reservedCount = item.Reservations.Count;
+                                        int availableSeats = Math.Max(item.NoOfSeats - reservedCount, 0);
+                                    }
+
+                                    @if (User.Identity.IsAuthenticated)
+                                    {
+                                        if (isUserBooked)
+                                        {
+                                            <button class="btn-book cbook-btn" data-id="@item.Id" style="background-color: #dc3545; border-color: #dc3545;">Cancel</button>
+                                            <span class="ms-2 fw-bold text-success">Booked</span>
+                                        }
+                                        else if (availableSeats > 0)
+                                        {
+                                            <a asp-controller="Home" asp-action="Booking" asp-route-id="@item.Id" class="btn-book">Book Now</a>
+                                        }
+                                        else
+                                        {
+                                            <span class="text-danger fw-bold">Fully Booked</span>
+                                        }
+
+                                        <div class="tour-rating">
+                                            <span>@availableSeats Seats Available</span>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <a href ="/Account/Login" class="btn-book">Login to Book</a>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+
+</main>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            // This script is for the "Cancel" button on this page
+            $('#featured-tours').on('click', '.cbook-btn', function () {
+                var id = $(this).data('id');
+                if (!confirm("Are you sure you want to cancel your booking for this trip?")) {
+                    return;
+                }
+
+                $.ajax({
+                    url: '@Url.Action("CancelReserveTrip", "Home")',
+                    type: 'PUT',
+                    data: { id: id },
+                    success: function (response) {
+                        if (response.status) {
+                            alert('Booking canceled successfully!');
+                            location.reload();
+                        } else {
+                            alert(response.message || 'An error occurred.');
+                        }
+                    },
+                    error: function () {
+                        alert('Server error while canceling the booking.');
+                    }
+                });
+            });
+        });
+    </script>
+}

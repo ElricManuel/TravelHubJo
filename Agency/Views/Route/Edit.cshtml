@@ -1,0 +1,107 @@
+﻿@model Domain.DTO.AdminDtos.RouteDto
+@{
+    ViewData["Title"] = "Edit Route";
+    var controller = this.ViewContext.RouteData.Values["controller"].ToString();
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    bool hasImage = !string.IsNullOrEmpty(Model.ImageBase64);
+}
+<div class="container-xxl flex-grow-1 container-p-y" id="app">
+    <h4 class="fw-bold py-3 mb-4"><span class="text-muted fw-light">Dashboard/</span>Edit Category</h4>
+    <div class="row">
+        <div class="col-12">
+            <div class="card mb-4">
+                <div class="card-body">
+                    <form id="editRouteForm">
+                        <input type="hidden" name="Price" id="Price" value="0">
+
+                        <div class="mb-3">
+                            <label class="form-label text-danger">*</label>
+                            <label class="form-label">Name</label>
+                            <input type="text" name="Name" id="Name" class="form-control" value="@Model.Name" placeholder="Enter the name">
+                        </div>
+
+                        @* Image Preview Container *@
+                        <div class="mb-3" id="PreviewContainer" style="@(hasImage ? "" : "display:none;")">
+                            <label class="form-label">Current Image</label>
+                            <div class="mt-2 d-flex align-items-center gap-3">
+                                <img src="@Model.ImageBase64" id="imagePreview" height="150" width="150" class="img-thumbnail" style="object-fit:cover" />
+                                <button type="button" class="btn btn-outline-danger" id="RemoveImageBtn">
+                                    <i class="bx bx-trash-alt"></i> Remove Photo
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">New Display Image (Optional)</label>
+                            <input type="file" class="form-control" name="PrivewImage" id="PrivewImage">
+                        </div>
+
+                        <hr />
+                        <button type="button" class="btn btn-primary d-inline" id="EditButton" onclick="EditData()">Edit</button>
+                        <button class="btn btn-primary d-none" type="button" id="LoadingButton" disabled>
+                            <span class="spinner-border me-1" role="status" aria-hidden="true"></span> Editing...
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/js/site.js"></script>
+<script>
+    let isImageRemoved = false;
+
+    $(document).ready(function () {
+        $('#RemoveImageBtn').click(function () {
+            $('#imagePreview').attr('src', '');
+            $('#PrivewImage').val('');
+            $('#PreviewContainer').hide();
+            isImageRemoved = true;
+        });
+
+        $('#PrivewImage').change(function (event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    $('#imagePreview').attr('src', e.target.result);
+                    $('#PreviewContainer').show();
+                }
+                reader.readAsDataURL(file);
+                isImageRemoved = false;
+            } else {
+                if ("@Model.ImageBase64" != "" && !isImageRemoved) {
+                    $('#PreviewContainer').show();
+                } else {
+                    $('#PreviewContainer').hide();
+                }
+            }
+        });
+    });
+
+    function EditData() {
+        var Name = $('#Name').val();
+        var Price = $('#Price').val();
+        var PrivewImageInput = document.getElementById("PrivewImage");
+
+        if (!Name) {
+            OpenMessageModal("warning", "Name is required.");
+            return false;
+        }
+
+        ShowLoadingButton("EditButton", "LoadingButton");
+        var formData = new FormData();
+        formData.append("Id", "@Model.Id");
+        formData.append("Name", Name);
+        formData.append("Price", Price);
+
+        if (isImageRemoved) {
+            formData.append("PrivewImage", "");
+        } else if (PrivewImageInput.files.length > 0) {
+            formData.append("PrivewImage", PrivewImageInput.files[0]);
+        }
+
+        Edit("@controller", formData);
+    }
+</script>

@@ -1,0 +1,193 @@
+﻿@using Domain.DTO.UIDtos
+@using System.Linq
+@model AgencyDto
+@{
+    var agencyName = Model?.Name ?? "Agency Details";
+    var agencyImage = !string.IsNullOrEmpty(Model?.ImageBase64)
+                      ? Model.ImageBase64
+                      : "/assets/img/travel/destination-3.webp";
+
+    ViewData["Title"] = agencyName;
+
+    var tripsList = Model?.Trips?
+        .Where(t => t.Date.Date >= DateTime.Now.Date)
+        .OrderBy(t => t.Date)
+        .ToList() ?? new List<TripsDto>();
+}
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<style>
+    /* Section Padding */
+    .featured-tours {
+        padding: 60px 0;
+    }
+
+    /* Price badge base */
+    .tour-price {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        z-index: 10;
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-weight: 600;
+        backdrop-filter: blur(4px);
+    }
+
+    /* DARK THEME - Targeted to Layout's data-bs-theme */
+    [data-bs-theme="dark"] .featured-tours {
+        background-color: #121212 !important;
+    }
+
+    [data-bs-theme="dark"] .tour-card {
+        background-color: #1e1e1e !important;
+        border: 1px solid #333 !important;
+    }
+
+    [data-bs-theme="dark"] .tour-content h4,
+    [data-bs-theme="dark"] .destination-overview h2 {
+        color: #ffffff !important;
+    }
+
+    [data-bs-theme="dark"] .tour-content p,
+    [data-bs-theme="dark"] .tour-meta,
+    [data-bs-theme="dark"] .lead {
+        color: #bbbbbb !important;
+    }
+
+    [data-bs-theme="dark"] .tour-price {
+        background: rgba(255, 255, 255, 0.1) !important;
+        color: #fff !important;
+        border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    }
+
+    /* LIGHT THEME - Targeted to Layout's data-bs-theme */
+    [data-bs-theme="light"] .featured-tours {
+        background-color: #f8f9fa !important;
+    }
+
+    [data-bs-theme="light"] .tour-card {
+        background-color: #ffffff !important;
+        border: 1px solid #eee !important;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+
+    [data-bs-theme="light"] .tour-price {
+        background: rgba(0, 0, 0, 0.05) !important;
+        color: #000 !important;
+        border: 1px solid rgba(0, 0, 0, 0.1) !important;
+    }
+
+    .hero-image img {
+        width: 100%;
+        max-height: 500px;
+        object-fit: cover;
+        border-radius: 20px;
+    }
+</style>
+
+<main class="main">
+    <div class="page-title dark-background" data-aos="fade" style="background-image: url('@agencyImage');">
+        <div class="container position-relative">
+            <h1>@agencyName</h1>
+            <nav class="breadcrumbs">
+                <ol>
+                    <li><a asp-action="Index">Home</a></li>
+                    <li><a asp-action="Agencies">Agencies</a></li>
+                    <li class="current">@agencyName</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <section id="travel-destination-details" class="travel-destination-details section">
+        <div class="container" data-aos="fade-up">
+            <div class="destination-overview">
+                <div class="row">
+                    <div class="col-lg-8 mx-auto text-center">
+                        <h2 class="mb-4">About @agencyName</h2>
+                        <p class="lead">@Model?.Description</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @* IMPORTANT: Removed "bg-light" so the CSS attribute selector handles it *@
+    <section id="featured-tours" class="featured-tours section">
+        <div class="container section-title" data-aos="fade-up">
+            <h2>Available Trips</h2>
+            <div><span>Check Our</span> <span class="description-title">Upcoming Schedules</span></div>
+        </div>
+
+        <div class="container">
+            <div class="row gy-4">
+                @if (!tripsList.Any())
+                {
+                    <div class="col-12 text-center">
+                        <div class="alert alert-warning py-4">
+                            <i class="bi bi-calendar-x mb-2 d-block" style="font-size: 2rem;"></i>
+                            No upcoming trips available.
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    @foreach (var item in tripsList)
+                    {
+                        <div class="col-lg-4 col-md-6" data-aos="fade-up">
+                            <div class="tour-card h-100">
+                                <div class="tour-image position-relative">
+                                    <img src="@(string.IsNullOrEmpty(item.AgencyImageBase64) ? agencyImage : item.AgencyImageBase64)"
+                                         alt="@item.RouteName" class="img-fluid" loading="lazy">
+                                    <div class="tour-price">
+                                        <span>@item.Price.ToString("C")</span>
+                                    </div>
+                                </div>
+                                <div class="tour-content p-4">
+                                    <h4 class="mb-2">@item.RouteName</h4>
+                                    <div class="tour-meta d-flex justify-content-between mb-3 text-muted small">
+                                        <span><i class="bi bi-people-fill"></i> Max @item.NoOfSeats</span>
+                                        <span><i class="bi bi-calendar-check-fill"></i> @item.Date.ToShortDateString()</span>
+                                    </div>
+                                    <p class="text-truncate-3">@item.Details</p>
+                                    <div class="tour-action mt-auto pt-3">
+                                        @{
+                                            var userId = ViewBag.UserId as string;
+                                            bool isUserBooked = item.Reservations?.Any(r => r.UserId == userId) ?? false;
+                                            int reservedCount = item.Reservations?.Count ?? 0;
+                                            int availableSeats = Math.Max(item.NoOfSeats - reservedCount, 0);
+                                        }
+
+                                        @if (User.Identity.IsAuthenticated)
+                                        {
+                                            if (isUserBooked)
+                                            {
+                                                <button class="btn-book cbook-btn w-100" data-id="@item.Id" style="background-color: #dc3545; border-color: #dc3545;">Cancel</button>
+                                                <div class="text-center mt-2 text-success fw-bold small">Booked</div>
+                                            }
+                                            else if (availableSeats > 0)
+                                            {
+                                                <a asp-controller="Home" asp-action="Booking" asp-route-id="@item.Id" class="btn-book text-center w-100 d-block">Book Now</a>
+                                                <div class="text-center mt-2 text-muted small">@availableSeats seats remaining</div>
+                                            }
+                                            else
+                                            {
+                                                <span class="text-danger fw-bold d-block text-center">Fully Booked</span>
+                                            }
+                                        }
+                                        else
+                                        {
+                                            <a href="/Account/Login" class="btn-book text-center w-100 d-block">Login to Book</a>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </section>
+</main>

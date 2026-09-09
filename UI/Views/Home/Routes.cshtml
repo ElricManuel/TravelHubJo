@@ -1,0 +1,49 @@
+﻿@using Domain.DTO.UIDtos
+@model List<RouteDto>
+@{
+    ViewData["Title"] = "Routes";
+}
+
+<main class="main">
+
+    <div class="page-title dark-background" data-aos="fade" style="background-image: url(/assets2/img/Header1.jpg)">
+        <div class="container position-relative">
+            <h1>All Available Routes</h1>
+            <p>Select a route to see all available trips from our partner agencies.</p>
+            <nav class="breadcrumbs">
+                <ol>
+                    <li><a asp-action="Index">Home</a></li>
+                    <li class="current">Routes</li>
+                </ol>
+            </nav>
+        </div>
+    </div><section id="travel-destinations" class="travel-destinations section">
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+            <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="300">
+
+                @foreach (var route in Model)
+                {
+                    <div class="col-lg-4 col-md-6 destination-item isotope-item">
+                        <a asp-action="RouteDetails" asp-route-id="@route.Id" class="destination-tile">
+                            <div class="tile-image">
+                                <img src="@(string.IsNullOrEmpty(route.ImageBase64) ? "http://googleusercontent.com/images.google.com/0" : route.ImageBase64)" alt="@route.Name" class="img-fluid" loading="lazy">
+                                <div class="overlay-content">
+                                    <div class="destination-info">
+                                        <h4>@route.Name</h4>
+                                        <div class="destination-stats">
+                                            <span class="tours-available"><i class="bi bi-map"></i> View Trips</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                }
+
+            </div>
+        </div>
+
+    </section>
+</main>
